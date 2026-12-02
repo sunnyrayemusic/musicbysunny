@@ -24,10 +24,10 @@ export const nav = [
 
 // YouTube videos already on the current site. Titles to confirm with Sunny.
 export const videos = {
-  reel: { id: 'clS9mLU3LOk', title: 'Night and Day (acoustic jazz cover)' },
+  reel: { id: 'uFARZO-r9gM', title: 'Demo reel' },
   more: [
+    { id: 'clS9mLU3LOk', title: 'Night and Day (acoustic jazz cover)' },
     { id: 't79c2xyPBPI', title: 'American Boy (acoustic R&B cover)' },
-    { id: 'uFARZO-r9gM', title: 'Live performance' },
     { id: 'ZhRNCeKospk', title: 'Sunny & Pops' },
   ],
 };
