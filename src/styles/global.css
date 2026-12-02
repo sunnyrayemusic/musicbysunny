@@ -251,3 +251,4 @@ section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
 /* Handwritten signature (used sparingly) */
 .signature { font: 400 2.6rem/1 var(--script); color: var(--clay-dark); margin: 0.25rem 0 1.5rem; display: block; }
 .bg-olive .signature { color: var(--gold); }
+img[src*="wedding-couple"] { object-position: 25% center; }

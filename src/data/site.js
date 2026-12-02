@@ -67,7 +67,7 @@ export const events = [
   {
     slug: 'weddings',
     title: 'Weddings',
-    img: 'wedding-ceremony-outdoor',
+    img: 'wedding-couple',
     short: 'Ceremony, cocktail hour and reception.',
     body: 'I’ve played weddings all over the Bay Area, from garden ceremonies to cocktail hours. We’ll talk ahead of time about your processional, your first-dance song and anything else that matters, and I’m happy to come to the walkthrough. On the day, I watch for my cues so you don’t have to.',
     points: ['Custom processional and recessional', 'I’ll learn special requests', 'Venue walkthrough available', 'Solo, or with my dad on piano'],
@@ -83,7 +83,7 @@ export const events = [
   {
     slug: 'private-parties',
     title: 'Private Parties',
-    img: 'winery-patio',
+    img: 'wedding-ceremony-outdoor',
     short: 'Birthdays, anniversaries and backyard gatherings.',
     body: 'I take requests, get people singing along and know when to keep it low so the conversation can carry. Send me a few of the guest of honor’s favorite songs and I’ll build the set around them.',
     points: ['Live requests welcome', 'Sing-along favorites', 'Indoor or outdoor'],
@@ -99,7 +99,7 @@ export const events = [
   {
     slug: 'hotels',
     title: 'Hotels & Lounges',
-    img: 'wedding-first-dance',
+    img: 'winery-patio',
     short: 'Lobby, lounge and patio music.',
     body: 'Jazz standards, bossa nova and soulful covers that make a lobby or patio feel like somewhere guests want to stay.',
     points: ['Jazz and bossa nova sets', 'Flexible set lengths'],
