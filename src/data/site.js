@@ -75,7 +75,7 @@ export const events = [
     slug: 'wineries-restaurants',
     title: 'Wineries & Restaurants',
     img: 'winery-lawn',
-    short: 'Easy, warm background music that guests notice.',
+    short: 'Warm, relaxed music for dinners and tastings.',
     body: 'For tasting rooms and dining rooms, I keep the volume right and the mood relaxed: Norah Jones and Sade during dinner, a little more Stevie Wonder and Motown as the evening loosens up. You can catch me the first Friday of every month at La Lanterna in San Mateo.',
     points: ['I read the room and adjust the volume', 'Recurring dates welcome'],
   },
