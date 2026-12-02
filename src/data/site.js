@@ -2,7 +2,7 @@
 export const site = {
   name: 'Sunny Raye',
   url: 'https://musicbysunny.com',
-  tagline: 'Live acoustic music for the moments that matter.',
+  tagline: 'Live acoustic music rooted in jazz, soul and pop, for any occasion.',
   shortDesc:
     'Bay Area singer and acoustic guitarist playing soul, R&B, jazz standards, Motown and pop for weddings, wineries, restaurants and private events.',
   songCount: '300+',
