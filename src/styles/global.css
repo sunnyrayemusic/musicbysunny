@@ -254,3 +254,7 @@ section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
 /* Wedding photo: people reach the edges, so it keeps soft corners instead of an arch */
 img[src*="wedding-couple"] { object-position: 15% center; border-radius: var(--radius) !important; }
 .tile:has(img[src*="wedding-couple"]) { border-radius: var(--radius); }
+
+/* Full-width atmosphere photo between sections */
+.photo-band { height: clamp(260px, 38vw, 520px); overflow: hidden; }
+.photo-band img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
