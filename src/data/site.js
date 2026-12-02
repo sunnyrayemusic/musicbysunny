@@ -17,7 +17,6 @@ export const site = {
 export const nav = [
   { href: '/events', label: 'Weddings & Events' },
   { href: '/repertoire', label: 'Songs' },
-  { href: '/sunny-and-pops', label: 'Sunny & Pops' },
   { href: '/watch', label: 'Photos & Videos' },
   { href: '/about', label: 'About' },
 ];
