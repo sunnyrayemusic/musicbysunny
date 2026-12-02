@@ -24,9 +24,9 @@ export const nav = [
 
 // YouTube videos already on the current site. Titles to confirm with Sunny.
 export const videos = {
-  reel: { id: 'clS9mLU3LOk', title: 'Performance demo reel' },
+  reel: { id: 'clS9mLU3LOk', title: 'Night and Day (acoustic jazz cover)' },
   more: [
-    { id: 't79c2xyPBPI', title: 'Live performance' },
+    { id: 't79c2xyPBPI', title: 'American Boy (acoustic R&B cover)' },
     { id: 'uFARZO-r9gM', title: 'Live performance' },
     { id: 'ZhRNCeKospk', title: 'Sunny & Pops' },
   ],
@@ -67,7 +67,7 @@ export const events = [
   {
     slug: 'weddings',
     title: 'Weddings',
-    img: 'garden-arch-wide',
+    img: 'wedding-first-dance',
     short: 'Ceremony, cocktail hour and reception.',
     body: 'From garden ceremonies to cocktail hours, Sunny has played weddings across the Bay Area. She’ll meet with you ahead of time to plan your processional, your first-dance song and anything else that matters, then come to the walkthrough if you’d like. On the day, she watches for her cues so you don’t have to.',
     points: ['Custom processional and recessional', 'Learns special requests', 'Venue walkthrough available', 'Solo or with Pops on piano'],
