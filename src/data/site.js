@@ -113,7 +113,7 @@ export const events = [
   },
 ];
 
-// Photo gallery (shown on the Photos & Videos page). [file name, description]
+// Photo gallery (shown on the Photos & Videos page). [file name, description, photographer credit (optional)]
 export const photos = [
   ['garden-flowers-wide', 'Sunny Raye playing guitar in a garden between flower arrangements'],
   ['smile-closeup', 'Sunny Raye smiling at the microphone'],
@@ -125,12 +125,9 @@ export const photos = [
   ['garden-arch-wide', 'Sunny Raye singing beside a floral arch'],
   ['singing-closeup', 'Sunny Raye singing with her eyes closed'],
   ['guitar-hands-wide', 'Sunny Raye playing guitar outdoors'],
-  ['wedding-ceremony-outdoor', 'Sunny Raye playing an outdoor wedding ceremony'],
-  ['duo-wedding-reception', 'Sunny & Pops performing at a wedding reception'],
   ['winery-patio', 'Sunny Raye performing on a winery patio'],
-  ['wedding-first-dance', 'Sunny Raye singing as a couple shares their first dance'],
   ['studio-session', 'Sunny Raye at a recording session with her guitar'],
-  ['meadow-bench', 'Sunny Raye playing guitar on a bench in green hills'],
-  ['bw-portrait', 'Black and white portrait of Sunny Raye with her guitar on her back'],
-  ['meadow-walking', 'Sunny Raye walking through a meadow playing guitar'],
+  ['meadow-bench', 'Sunny Raye playing guitar on a bench in green hills', 'Olivia Moir'],
+  ['bw-portrait', 'Black and white portrait of Sunny Raye with her guitar on her back', 'Olivia Moir'],
+  ['meadow-walking', 'Sunny Raye walking through a meadow playing guitar', 'Olivia Moir'],
 ];

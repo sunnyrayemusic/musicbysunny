@@ -7,12 +7,17 @@ import { photos } from '../data/site.js';
     <div class="wrap">
       <span class="eyebrow">Photos</span>
       <h1>On stage, in the garden, at the mic.</h1>
-      <p class="lead">Hills photos by Olivia Moir.</p>
+      
     </div>
   </header>
   <section style="padding-top:0">
     <div class="wrap gallery">
-      {photos.map(([n, alt]) => <img src={`/img/${n}-800.webp`} srcset={`/img/${n}-800.webp 800w, /img/${n}-1600.webp 1600w`} sizes="(max-width: 700px) 100vw, 33vw" alt={alt} loading="lazy" />)}
+      {photos.map(([n, alt, credit]) => (
+          <figure class="shot">
+            <img src={`/img/${n}-800.webp`} srcset={`/img/${n}-800.webp 800w, /img/${n}-1600.webp 1600w`} sizes="(max-width: 700px) 100vw, 33vw" alt={alt} loading="lazy" />
+            {credit && <figcaption>Photo: {credit}</figcaption>}
+          </figure>
+        ))}
       <img src="/img/sunny-and-pops-800.webp" alt="Sunny Raye with her dad, Bob Jay" loading="lazy" />
     </div>
   </section>

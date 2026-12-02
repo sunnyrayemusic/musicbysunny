@@ -258,3 +258,7 @@ img[src*="wedding-couple"] { object-position: 15% center; border-radius: var(--r
 /* Full-width atmosphere photo between sections */
 .photo-band { height: clamp(260px, 38vw, 520px); overflow: hidden; }
 .photo-band img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+
+.gallery .shot { position: relative; margin: 0 0 1rem; break-inside: avoid; }
+.gallery .shot img { margin: 0; }
+.gallery .shot figcaption { position: absolute; right: 0.6rem; bottom: 0.5rem; font-size: 0.75rem; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
