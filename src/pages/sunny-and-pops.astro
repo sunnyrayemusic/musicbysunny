@@ -20,7 +20,7 @@ const picks = duo.filter((s) => want.includes(s.t.toLowerCase())).map((s) => s.t
           <a class="btn btn-ghost" href="/repertoire?set=duo">See the duo song list</a>
         </div>
       </div>
-      <img src="/img/sunny-and-pops-800.webp" alt="Sunny Raye with her guitar beside her dad, Bob Jay, at his keyboard" style="border-radius:var(--radius);aspect-ratio:1/1;object-fit:cover" />
+      <img src="/img/duo-wedding-reception-1600.webp" srcset="/img/duo-wedding-reception-800.webp 800w, /img/duo-wedding-reception-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 50vw" alt="Sunny & Pops performing at a wedding reception as the newlyweds smile" style="border-radius:var(--radius);aspect-ratio:4/5;object-fit:cover;object-position:center 60%" />
     </div>
   </header>
 
@@ -35,6 +35,7 @@ const picks = duo.filter((s) => want.includes(s.t.toLowerCase())).map((s) => s.t
         <span class="eyebrow">Favorites</span>
         <h2>{duo.length}+ songs together</h2>
         <ul class="chips">{picks.map((p) => <li>{p}</li>)}</ul>
+        <img src="/img/sunny-and-pops-800.webp" alt="Sunny Raye with her guitar beside her dad, Bob Jay, at his keyboard" loading="lazy" style="border-radius:var(--radius);max-width:320px;margin:0 0 1rem" />
         <p>Perfect for wedding ceremonies, cocktail hours, receptions, anniversaries and elegant dinners.</p>
       </div>
     </div>

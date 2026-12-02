@@ -67,7 +67,7 @@ export const events = [
   {
     slug: 'weddings',
     title: 'Weddings',
-    img: 'wedding-first-dance',
+    img: 'wedding-ceremony-outdoor',
     short: 'Ceremony, cocktail hour and reception.',
     body: 'From garden ceremonies to cocktail hours, Sunny has played weddings across the Bay Area. She’ll meet with you ahead of time to plan your processional, your first-dance song and anything else that matters, then come to the walkthrough if you’d like. On the day, she watches for her cues so you don’t have to.',
     points: ['Custom processional and recessional', 'Learns special requests', 'Venue walkthrough available', 'Solo or with Pops on piano'],
@@ -75,7 +75,7 @@ export const events = [
   {
     slug: 'wineries-restaurants',
     title: 'Wineries & Restaurants',
-    img: 'winery-lawn',
+    img: 'winery-patio',
     short: 'Easy, warm background music that guests notice.',
     body: 'For tasting rooms and dining rooms, Sunny keeps the volume right and the mood relaxed: Norah Jones and Sade during dinner, a little more Stevie Wonder and Motown as the evening loosens up. You can catch her the first Friday of every month at La Lanterna in San Mateo.',
     points: ['Reads the room and adjusts volume', 'Recurring dates welcome'],
@@ -83,7 +83,7 @@ export const events = [
   {
     slug: 'private-parties',
     title: 'Private Parties',
-    img: 'meadow-bench',
+    img: 'winery-lawn',
     short: 'Birthdays, anniversaries and backyard gatherings.',
     body: 'Sunny takes requests, gets people singing along and knows when to keep it low so the conversation can carry. Send her a few of the guest of honor’s favorite songs and she’ll build the set around them.',
     points: ['Takes live requests', 'Sing-along favorites', 'Indoor or outdoor'],
@@ -107,7 +107,7 @@ export const events = [
   {
     slug: 'senior-communities',
     title: 'Retirement Communities',
-    img: 'sunny-and-pops',
+    img: 'meadow-bench',
     short: 'Songs your residents grew up with.',
     body: 'Sinatra, Ella, the Beatles, Motown and Carole King: music that brings back memories and gets residents singing along. Sunny loves these shows, and it shows.',
     points: ['Classics from the 1940s to the 1970s', 'Interactive and warm', 'Monthly residencies welcome'],
