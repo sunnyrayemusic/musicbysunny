@@ -19,10 +19,10 @@ const upcoming = shows.slice(0, 3);
     <div class="wrap">
       <span class="eyebrow">Live acoustic music · San Francisco Bay Area</span>
       <h1>Soulful songs for the moments that matter.</h1>
-      <p class="lead">Sunny Raye sings soul, jazz, Motown and modern pop with her acoustic guitar at weddings, wineries, restaurants and private events.</p>
+      <p class="lead">I’m Sunny. I sing soul, jazz, Motown and modern pop with my acoustic guitar at weddings, wineries, restaurants and private events around the Bay.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/book">Check your date</a>
-        <a class="btn btn-ghost" href="#watch">Watch her live</a>
+        <a class="btn btn-ghost" href="#watch">Watch me play</a>
       </div>
     </div>
   </section>
@@ -41,7 +41,7 @@ const upcoming = shows.slice(0, 3);
   <section id="watch">
     <div class="wrap">
       <span class="eyebrow">Watch</span>
-      <h2>Hear her before you book her.</h2>
+      <h2>Have a listen.</h2>
       <div class="video-grid">
         <Video id={videos.reel.id} title={videos.reel.title} />
         <div class="side">
@@ -56,7 +56,7 @@ const upcoming = shows.slice(0, 3);
     <div class="wrap">
       <span class="eyebrow">Events</span>
       <h2>Made for the room you’re planning.</h2>
-      <p class="lead narrow">A quiet bossa nova dinner set, a ceremony processional, or a backyard party where everyone ends up singing “Sweet Caroline.” Sunny plans each set around your event and brings her own sound system.</p>
+      <p class="lead narrow">A quiet bossa nova dinner set, a ceremony processional, or a backyard party where everyone ends up singing “Sweet Caroline.” I plan every set around your event, and I bring my own sound system.</p>
       <div class="tiles" style="margin-top:2.5rem">
         {events.map((e) => (
           <a class="tile" href={`/events#${e.slug}`}>
@@ -73,7 +73,7 @@ const upcoming = shows.slice(0, 3);
       <div>
         <span class="eyebrow">The sound</span>
         <h2>Stevie Wonder to Sinatra to Sabrina Carpenter.</h2>
-        <p>Sunny grew up on her dad’s jazz records, her mom’s soul and R&amp;B, and a whole lot of Beatles. Her sets move easily between all three, plus the modern pop your younger guests know every word to.</p>
+        <p>I grew up on my dad’s jazz records, my mom’s soul and R&amp;B, and a whole lot of Beatles. My sets move easily between all three, plus the modern pop your younger guests know every word to.</p>
         <span class="signature" aria-hidden="true">Sunny</span>
         <ul class="chips">
           {sample.map(([t, a]) => <li>{t} <em>· {a}</em></li>)}
@@ -104,7 +104,7 @@ const upcoming = shows.slice(0, 3);
       <div>
         <span class="eyebrow">Also available</span>
         <h2>Sunny &amp; Pops</h2>
-        <p>For a fuller sound, Sunny performs with her dad, Bob Jay, a jazz pianist with more than 50 years at the keys. They’ve been playing together since she was a kid. Expect rich harmonies, swinging standards and timeless pop, perfect for ceremonies, cocktail hours and receptions.</p>
+        <p>For a fuller sound, I perform with my dad, Bob Jay, a jazz pianist with more than 50 years at the keys. We’ve been playing together since I was a kid. Think rich harmonies, swinging standards and timeless pop, perfect for ceremonies, cocktail hours and receptions.</p>
         <a class="btn btn-ghost" href="/sunny-and-pops">Meet the duo</a>
       </div>
       <img src="/img/duo-wedding-reception-1600.webp" srcset="/img/duo-wedding-reception-800.webp 800w, /img/duo-wedding-reception-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 50vw" alt="Sunny & Pops performing at a wedding reception as the newlyweds smile" loading="lazy" style="aspect-ratio:4/5;object-position:center 60%" />
@@ -114,7 +114,7 @@ const upcoming = shows.slice(0, 3);
   {upcoming.length > 0 && (
     <section class="bg-sand">
       <div class="wrap narrow">
-        <span class="eyebrow">Catch her live</span>
+        <span class="eyebrow">Come say hi</span>
         <h2>Upcoming public shows</h2>
         <ul class="shows" style="margin-top:1.5rem">
           {upcoming.map((s) => (
@@ -133,8 +133,8 @@ const upcoming = shows.slice(0, 3);
     <div class="wrap split" style="align-items:start">
       <div>
         <span class="eyebrow">Book</span>
-        <h2>Tell Sunny about your event.</h2>
-        <p class="lead">Share a few details and she’ll reply within a day or two with availability and a quote.</p>
+        <h2>Tell me about your event.</h2>
+        <p class="lead">Share a few details and I’ll get back to you with availability and a quote.</p>
       </div>
       <BookingForm compact />
     </div>
