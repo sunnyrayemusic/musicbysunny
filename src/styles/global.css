@@ -99,7 +99,7 @@ section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
 .nav a:hover, .nav a[aria-current='page'] { color: var(--clay); }
 .nav .btn { padding: 0.7rem 1.2rem; color: var(--ink); }
 .menu-btn { display: none; background: none; border: 0; font: 600 1rem var(--sans); color: var(--ink); cursor: pointer; padding: 0.5rem; }
-@media (max-width: 860px) {
+@media (max-width: 1040px) {
   .menu-btn { display: block; }
   .nav {
     display: none; position: absolute; top: 72px; left: 0; right: 0;
@@ -251,4 +251,6 @@ section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
 /* Handwritten signature (used sparingly) */
 .signature { font: 400 2.6rem/1 var(--script); color: var(--clay-dark); margin: 0.25rem 0 1.5rem; display: block; }
 .bg-olive .signature { color: var(--gold); }
-img[src*="wedding-couple"] { object-position: 25% center; }
+/* Wedding photo: people reach the edges, so it keeps soft corners instead of an arch */
+img[src*="wedding-couple"] { object-position: 15% center; border-radius: var(--radius) !important; }
+.tile:has(img[src*="wedding-couple"]) { border-radius: var(--radius); }

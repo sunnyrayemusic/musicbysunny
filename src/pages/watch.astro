@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import Video from '../components/Video.astro';
-import { videos, site } from '../data/site.js';
+import { videos, site, photos } from '../data/site.js';
 const all = [videos.reel, ...videos.more];
 ---
-<Base title="Watch & Listen" description="Live performance videos of Sunny Raye, plus her EP Songs from the Beginning.">
+<Base title="Photos & Videos" description="Live performance videos and photos of Bay Area singer and guitarist Sunny Raye, plus her EP Songs from the Beginning.">
   <header class="page-head">
     <div class="wrap">
-      <span class="eyebrow">Watch &amp; listen</span>
+      <span class="eyebrow">Photos &amp; videos</span>
       <h1>Hear me live.</h1>
       <p class="lead narrow">Live videos from performances and sessions. For more, follow along on Instagram and TikTok.</p>
     </div>
@@ -16,6 +16,16 @@ const all = [videos.reel, ...videos.more];
     <div class="wrap">
       <div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
         {all.map((v) => <Video id={v.id} title={v.title} />)}
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Photos</span>
+      <h2>On stage, in the garden, at the mic.</h2>
+      <p class="lead" style="margin-bottom:2rem">Hills photos by Olivia Moir.</p>
+      <div class="gallery">
+        {photos.map(([n, alt]) => <img src={`/img/${n}-800.webp`} srcset={`/img/${n}-800.webp 800w, /img/${n}-1600.webp 1600w`} sizes="(max-width: 700px) 100vw, 33vw" alt={alt} loading="lazy" />)}
       </div>
     </div>
   </section>
