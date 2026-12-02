@@ -118,7 +118,7 @@ section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
 .hero .wrap { position: relative; z-index: 1; padding: 0 0 clamp(3rem, 8vw, 6rem); }
 .hero h1 { max-width: 13ch; color: var(--white); }
 .hero .lead { color: #f3eadf; max-width: 34rem; }
-.hero .eyebrow { color: var(--gold); }
+.hero .eyebrow { color: #fff; font-size: 0.9rem; text-shadow: 0 1px 10px rgba(0,0,0,0.55); }
 
 /* Proof strip */
 .proof { padding: 2rem 0; border-bottom: 1px solid var(--line); }
