@@ -83,7 +83,7 @@ export const events = [
   {
     slug: 'private-parties',
     title: 'Private Parties',
-    img: 'portrait-smile',
+    img: 'meadow-bench',
     short: 'Birthdays, anniversaries and backyard gatherings.',
     body: 'Sunny takes requests, gets people singing along and knows when to keep it low so the conversation can carry. Send her a few of the guest of honor’s favorite songs and she’ll build the set around them.',
     points: ['Takes live requests', 'Sing-along favorites', 'Indoor or outdoor'],
@@ -99,7 +99,7 @@ export const events = [
   {
     slug: 'hotels',
     title: 'Hotels & Lounges',
-    img: 'singing-path-wide',
+    img: 'studio-session',
     short: 'Lobby, lounge and patio music.',
     body: 'Jazz standards, bossa nova and soulful covers that make a lobby or patio feel like somewhere guests want to stay.',
     points: ['Jazz and bossa nova sets', 'Flexible set lengths'],
@@ -107,7 +107,7 @@ export const events = [
   {
     slug: 'senior-communities',
     title: 'Retirement Communities',
-    img: 'smile-closeup',
+    img: 'sunny-and-pops',
     short: 'Songs your residents grew up with.',
     body: 'Sinatra, Ella, the Beatles, Motown and Carole King: music that brings back memories and gets residents singing along. Sunny loves these shows, and it shows.',
     points: ['Classics from the 1940s to the 1970s', 'Interactive and warm', 'Monthly residencies welcome'],
