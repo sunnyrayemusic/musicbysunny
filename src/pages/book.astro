@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import BookingForm from '../components/BookingForm.astro';
+---
+<Base title="Book Sunny" description="Check Sunny Raye's availability for your Bay Area wedding, winery, restaurant, corporate or private event.">
+  <header class="page-head">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <span class="eyebrow">Book</span>
+        <h1>Let’s talk about your event.</h1>
+        <p class="lead">Tell Sunny a little about what you’re planning. She’ll get back to you with availability and a quote.</p>
+        <h3 style="margin-top:2.5rem">What to expect</h3>
+        <ul style="padding-left:1.1rem;color:var(--muted)">
+          <li>A personal reply from Sunny, not an automated system</li>
+          <li>Pricing based on date, location, length and solo or duo</li>
+          <li>Help planning songs for key moments</li>
+          <li>Early arrival and quiet, professional setup</li>
+        </ul>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.25rem,4vw,2.25rem)">
+        <BookingForm />
+      </div>
+    </div>
+  </header>
+  <script>
+    // Prefill from links like /book?type=Weddings or /book?act=duo
+    const p = new URLSearchParams(location.search);
+    const type = p.get('type');
+    const sel = document.getElementById('f-type') as HTMLSelectElement | null;
+    if (type && sel) {
+      const map: Record<string, string> = { Weddings: 'Wedding', 'Wineries & Restaurants': 'Winery or restaurant', 'Private Parties': 'Private party', 'Corporate Events': 'Corporate event', 'Hotels & Lounges': 'Hotel or lounge', 'Retirement Communities': 'Retirement community' };
+      sel.value = map[type] || '';
+    }
+    const act = document.getElementById('f-act') as HTMLSelectElement | null;
+    if (p.get('act') === 'duo' && act) act.selectedIndex = 1;
+  </script>
+</Base>

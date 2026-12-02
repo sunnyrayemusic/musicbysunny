@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+const photos = [
+  ['garden-flowers-wide', 'Sunny Raye playing guitar in a garden between flower arrangements'],
+  ['smile-closeup', 'Sunny Raye smiling at the microphone'],
+  ['portrait-path', 'Sunny Raye with her guitar on a sunny garden path'],
+  ['guitar-detail', 'Close-up of Sunny Raye’s hands on her mahogany guitar'],
+  ['winery-lawn', 'Sunny Raye singing on a lawn with string lights behind her'],
+  ['singing-path-wide', 'Sunny Raye singing in profile, smiling'],
+  ['portrait-smile', 'Portrait of Sunny Raye holding her guitar'],
+  ['garden-arch-wide', 'Sunny Raye singing beside a floral arch'],
+  ['singing-closeup', 'Sunny Raye singing with her eyes closed'],
+  ['guitar-hands-wide', 'Sunny Raye playing guitar outdoors'],
+];
+---
+<Base title="Photos" description="Photos of Bay Area singer and guitarist Sunny Raye performing.">
+  <header class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Photos</span>
+      <h1>On stage, in the garden, at the mic.</h1>
+    </div>
+  </header>
+  <section style="padding-top:0">
+    <div class="wrap gallery">
+      {photos.map(([n, alt]) => <img src={`/img/${n}-800.webp`} srcset={`/img/${n}-800.webp 800w, /img/${n}-1600.webp 1600w`} sizes="(max-width: 700px) 100vw, 33vw" alt={alt} loading="lazy" />)}
+      <img src="/img/sunny-and-pops-800.webp" alt="Sunny Raye with her dad, Bob Jay" loading="lazy" />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://musicbysunny.com/sitemap.xml

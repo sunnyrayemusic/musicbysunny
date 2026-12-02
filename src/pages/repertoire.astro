@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import songs from '../data/songs.json';
+import { site } from '../data/site.js';
+const genres = ['Pop', 'Soul & R&B', 'Jazz & Standards', 'Rock & Classics', 'Folk & Singer-Songwriter', 'Latin & Bossa Nova', 'Country', 'Holiday'];
+---
+<Base title="Song List" description={`Search Sunny Raye's ${site.songCount} song repertoire: soul, R&B, Motown, jazz standards, bossa nova, classic rock and modern pop. Filter by wedding songs, holiday songs and the Sunny & Pops duo.`}>
+  <header class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Repertoire</span>
+      <h1>{site.songCount} songs, and counting.</h1>
+      <p class="lead narrow">Search by song or artist, or browse by style. Don’t see a song you love? Sunny is happy to learn special requests for your event.</p>
+    </div>
+  </header>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="rep-tools">
+        <label class="sr-only" for="q">Search songs</label>
+        <input id="q" type="search" placeholder="Search a song or artist, e.g. Stevie Wonder" autocomplete="off" />
+        <div class="seg" role="group" aria-label="Which act">
+          <button data-set="all" aria-pressed="true">All</button>
+          <button data-set="solo" aria-pressed="false">Sunny solo</button>
+          <button data-set="duo" aria-pressed="false">Sunny &amp; Pops</button>
+        </div>
+      </div>
+      <div class="filters" role="group" aria-label="Filter by style">
+        <button data-g="" aria-pressed="true">All styles</button>
+        <button data-g="wedding" aria-pressed="false">Wedding favorites</button>
+        {genres.map((g) => <button data-g={g} aria-pressed="false">{g}</button>)}
+      </div>
+      <p class="rep-count" id="count" aria-live="polite"></p>
+      <ul class="songs" id="list">
+        {songs.map((s) => (
+          <li data-s={s.s} data-g={s.g} data-w={s.w ? '1' : ''} data-k={`${s.t} ${s.a}`.toLowerCase()}>
+            <span><span class="t">{s.t}</span><br /><span class="a">{s.a}</span></span>
+            {s.w && <span class="tag">Wedding</span>}
+          </li>
+        ))}
+      </ul>
+      <div class="cta-band" style="margin-top:4rem">
+        <h2>Have a special song in mind?</h2>
+        <p class="lead">Let Sunny know when you reach out. First dances and family favorites are her specialty.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="/book">Request a song with your inquiry</a></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const items = Array.from(document.querySelectorAll<HTMLLIElement>('#list li'));
+    const q = document.getElementById('q') as HTMLInputElement;
+    const count = document.getElementById('count')!;
+    const params = new URLSearchParams(location.search);
+    let set = params.get('set') || 'all';
+    let g = '';
+    function render() {
+      const term = q.value.trim().toLowerCase();
+      let n = 0;
+      for (const li of items) {
+        const d = li.dataset;
+        const okSet = set === 'all' || d.s === 'both' || d.s === set;
+        const okG = !g || (g === 'wedding' ? d.w === '1' : d.g === g);
+        const okQ = !term || d.k!.includes(term);
+        const show = okSet && okG && okQ;
+        li.hidden = !show;
+        if (show) n++;
+      }
+      count.textContent = n === 1 ? '1 song' : `${n} songs`;
+    }
+    function press(groupSel: string, btn: HTMLElement) {
+      document.querySelectorAll(groupSel).forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    }
+    document.querySelectorAll<HTMLButtonElement>('.seg button').forEach((b) => {
+      if (b.dataset.set === set) press('.seg button', b);
+      b.addEventListener('click', () => { set = b.dataset.set!; press('.seg button', b); render(); });
+    });
+    document.querySelectorAll<HTMLButtonElement>('.filters button').forEach((b) => {
+      b.addEventListener('click', () => { g = b.dataset.g!; press('.filters button', b); render(); });
+    });
+    q.addEventListener('input', render);
+    render();
+  </script>
+</Base>

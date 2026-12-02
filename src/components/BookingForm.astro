@@ -1,0 +1,75 @@
+---
+// Netlify Forms handles submissions and emails them to Sunny. No server code needed.
+interface Props { compact?: boolean; }
+const { compact = false } = Astro.props;
+---
+<form class="form" name="booking" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="company">
+  <input type="hidden" name="form-name" value="booking" />
+  <p class="hidden"><label>Leave this empty <input name="company" /></label></p>
+  <div>
+    <label for="f-name">Your name</label>
+    <input id="f-name" name="name" autocomplete="name" required />
+  </div>
+  <div>
+    <label for="f-email">Email</label>
+    <input id="f-email" name="email" type="email" autocomplete="email" required />
+  </div>
+  <div>
+    <label for="f-date">Event date</label>
+    <input id="f-date" name="date" type="date" />
+    {!compact && <p class="hint">Not set yet? Leave it blank.</p>}
+  </div>
+  <div>
+    <label for="f-type">Type of event</label>
+    <select id="f-type" name="event_type" required>
+      <option value="">Choose one</option>
+      <option>Wedding</option>
+      <option>Winery or restaurant</option>
+      <option>Private party</option>
+      <option>Corporate event</option>
+      <option>Hotel or lounge</option>
+      <option>Retirement community</option>
+      <option>Something else</option>
+    </select>
+  </div>
+  <div class={compact ? 'full' : ''}>
+    <label for="f-where">Venue or city</label>
+    <input id="f-where" name="location" placeholder="e.g. Saratoga, or the venue name" />
+  </div>
+  {!compact && (
+    <div>
+      <label for="f-act">Which act?</label>
+      <select id="f-act" name="act">
+        <option>Sunny Raye (solo)</option>
+        <option>Sunny &amp; Pops (duo with piano)</option>
+        <option>Not sure yet</option>
+      </select>
+    </div>
+  )}
+  {!compact && (
+    <>
+      <div>
+        <label for="f-hours">How long?</label>
+        <select id="f-hours" name="length">
+          <option>Not sure yet</option>
+          <option>Ceremony only</option>
+          <option>1 hour</option>
+          <option>2 hours</option>
+          <option>3 hours</option>
+          <option>4+ hours</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-guests">Rough guest count</label>
+        <input id="f-guests" name="guests" inputmode="numeric" />
+      </div>
+    </>
+  )}
+  <div class="full">
+    <label for="f-msg">Anything else?</label>
+    <textarea id="f-msg" name="message" placeholder="Special songs, indoor or outdoor, timing, anything you're picturing."></textarea>
+  </div>
+  <div class="full">
+    <button class="btn btn-primary" type="submit">Send inquiry</button>
+  </div>
+</form>

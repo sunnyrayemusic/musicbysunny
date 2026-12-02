@@ -1,0 +1,29 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Old Bandzoogle addresses -> new pages, so existing links and Google rankings carry over
+[[redirects]]
+  from = "/home"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/hire-sunny"
+  to = "/events"
+  status = 301
+[[redirects]]
+  from = "/song-lists"
+  to = "/repertoire"
+  status = 301
+[[redirects]]
+  from = "/videos"
+  to = "/watch"
+  status = 301
+[[redirects]]
+  from = "/recorded-music"
+  to = "/watch"
+  status = 301
+[[redirects]]
+  from = "/contact"
+  to = "/book"
+  status = 301

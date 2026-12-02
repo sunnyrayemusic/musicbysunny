@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Video from '../components/Video.astro';
+import { videos, site } from '../data/site.js';
+const all = [videos.reel, ...videos.more];
+---
+<Base title="Watch & Listen" description="Live performance videos of Sunny Raye, plus her EP Songs from the Beginning.">
+  <header class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Watch &amp; listen</span>
+      <h1>See Sunny in action.</h1>
+      <p class="lead narrow">Live videos from performances and sessions. For more, follow along on Instagram and TikTok.</p>
+    </div>
+  </header>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+        {all.map((v) => <Video id={v.id} title={v.title} />)}
+      </div>
+    </div>
+  </section>
+  <section class="bg-sand">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Original music</span>
+        <h2>Songs from the Beginning</h2>
+        <p>Sunny’s debut EP, released in 2021, features her original songs, including “Friends,” “I’m Still Waiting,” “Startin’ to Realize” and “Bones.”</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={site.spotify} rel="noopener">Listen on Spotify</a>
+        </div>
+      </div>
+      <div></div>
+    </div>
+  </section>
+</Base>

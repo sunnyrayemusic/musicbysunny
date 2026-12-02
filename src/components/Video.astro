@@ -1,0 +1,8 @@
+---
+interface Props { id: string; title: string; }
+const { id, title } = Astro.props;
+---
+<button class="video" data-yt={id} aria-label={`Play video: ${title}`} style={`background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`}>
+  <span class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l15 8-15 8z" /></svg></span></span>
+  <span class="label">{title}</span>
+</button>

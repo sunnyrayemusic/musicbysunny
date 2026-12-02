@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Video from '../components/Video.astro';
+import songs from '../data/songs.json';
+const duo = songs.filter((s) => s.s === 'duo' || s.s === 'both');
+const want = ['fly me to the moon', 'moondance', 'just the two of us', 'girl from ipanema', 'night and day', 'my cherie amour', 'route 66', 'something stupid', 'ain\'t no sunshine', 'l-o-v-e', 'love'];
+const picks = duo.filter((s) => want.includes(s.t.toLowerCase())).map((s) => s.t).slice(0, 8);
+---
+<Base title="Sunny & Pops | Father-Daughter Piano and Vocal Duo" description="Sunny & Pops is a Bay Area father-daughter duo: Sunny Raye on vocals and guitar, and jazz pianist Bob Jay on keys. Jazz standards and timeless pop for weddings and events.">
+  <header class="page-head">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">The duo</span>
+        <h1>Sunny &amp; Pops</h1>
+        <p class="lead">A father and daughter, a piano and a voice, and a lifetime of playing together.</p>
+        <p>Pops, known professionally as Bob Jay, has been a jazz pianist for more than 50 years. He passed his love of music on to Sunny, and they’ve been performing together since she was a kid, at restaurants, weddings and private events across the Bay Area.</p>
+        <p>Together they play swinging jazz standards, bossa nova, Motown and timeless pop, with expressive piano and soulful vocals. They take requests and build each set around the event, from an elegant cocktail hour to a lively reception.</p>
+        <div class="btn-row" style="margin-top:1.5rem">
+          <a class="btn btn-primary" href="/book?act=duo">Book Sunny &amp; Pops</a>
+          <a class="btn btn-ghost" href="/repertoire?set=duo">See the duo song list</a>
+        </div>
+      </div>
+      <img src="/img/sunny-and-pops-800.webp" alt="Sunny Raye with her guitar beside her dad, Bob Jay, at his keyboard" style="border-radius:var(--radius);aspect-ratio:1/1;object-fit:cover" />
+    </div>
+  </header>
+
+  <section class="bg-sand">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Watch</span>
+        <h2>Hear the duo</h2>
+        <Video id="ZhRNCeKospk" title="Sunny & Pops live" />
+      </div>
+      <div>
+        <span class="eyebrow">Favorites</span>
+        <h2>{duo.length}+ songs together</h2>
+        <ul class="chips">{picks.map((p) => <li>{p}</li>)}</ul>
+        <p>Perfect for wedding ceremonies, cocktail hours, receptions, anniversaries and elegant dinners.</p>
+      </div>
+    </div>
+  </section>
+</Base>
