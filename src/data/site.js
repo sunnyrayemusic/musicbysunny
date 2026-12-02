@@ -75,7 +75,7 @@ export const events = [
   {
     slug: 'wineries-restaurants',
     title: 'Wineries & Restaurants',
-    img: 'winery-patio',
+    img: 'winery-lawn',
     short: 'Easy, warm background music that guests notice.',
     body: 'For tasting rooms and dining rooms, I keep the volume right and the mood relaxed: Norah Jones and Sade during dinner, a little more Stevie Wonder and Motown as the evening loosens up. You can catch me the first Friday of every month at La Lanterna in San Mateo.',
     points: ['I read the room and adjust the volume', 'Recurring dates welcome'],
@@ -83,7 +83,7 @@ export const events = [
   {
     slug: 'private-parties',
     title: 'Private Parties',
-    img: 'winery-lawn',
+    img: 'winery-patio',
     short: 'Birthdays, anniversaries and backyard gatherings.',
     body: 'I take requests, get people singing along and know when to keep it low so the conversation can carry. Send me a few of the guest of honor’s favorite songs and I’ll build the set around them.',
     points: ['Live requests welcome', 'Sing-along favorites', 'Indoor or outdoor'],
@@ -99,7 +99,7 @@ export const events = [
   {
     slug: 'hotels',
     title: 'Hotels & Lounges',
-    img: 'studio-session',
+    img: 'wedding-first-dance',
     short: 'Lobby, lounge and patio music.',
     body: 'Jazz standards, bossa nova and soulful covers that make a lobby or patio feel like somewhere guests want to stay.',
     points: ['Jazz and bossa nova sets', 'Flexible set lengths'],
@@ -107,7 +107,7 @@ export const events = [
   {
     slug: 'senior-communities',
     title: 'Retirement Communities',
-    img: 'meadow-bench',
+    img: 'sunny-and-pops',
     short: 'Songs your residents grew up with.',
     body: 'Sinatra, Ella, the Beatles, Motown and Carole King: music that brings back memories and gets residents singing along. I love these shows, and I think it shows.',
     points: ['Classics from the 1940s to the 1970s', 'Interactive and warm', 'Monthly residencies welcome'],
