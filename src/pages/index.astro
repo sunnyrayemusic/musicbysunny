@@ -19,7 +19,7 @@ const upcoming = shows.slice(0, 3);
     <div class="wrap">
       <span class="eyebrow">San Francisco Bay Area</span>
       <h1>Live acoustic music to elevate the moment.</h1>
-      <p class="lead">I’m Sunny, a Bay Area singer and guitarist rooted in jazz, soul and pop. I play weddings, wineries, restaurants and private events.</p>
+      <p class="lead">Bay Area singer and guitarist rooted in jazz, soul and pop, for weddings, wineries, restaurants and private events.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/book">Check your date</a>
         <a class="btn btn-ghost" href="#watch">Watch me play</a>
@@ -38,7 +38,19 @@ const upcoming = shows.slice(0, 3);
     </div>
   </div>
 
-  <section id="watch">
+  <section class="hello">
+    <div class="wrap split">
+      <Img name="portrait-smile" alt="Sunny Raye smiling with her guitar on a sunny day" />
+      <div>
+        <h2>Hi, I’m Sunny.</h2>
+        <p class="lead">I’ve been performing since I was a kid, first alongside my dad and now on my own all over the Bay Area.</p>
+        <p>Whether it’s a quiet dinner or your wedding day, I want the music to feel personal to you. Tell me the songs that matter and I’ll take care of the rest.</p>
+        <a class="btn btn-ghost" href="/about">More about me</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="watch" class="bg-sand">
     <div class="wrap">
       <span class="eyebrow">Watch</span>
       <h2>Have a listen.</h2>
@@ -48,11 +60,11 @@ const upcoming = shows.slice(0, 3);
           {videos.more.slice(0, 2).map((v) => <Video id={v.id} title={v.title} />)}
         </div>
       </div>
-      <p style="margin-top:1.25rem"><a href="/watch">More videos and recorded music →</a></p>
+      <p style="margin-top:1.25rem"><a href="/watch">See more videos and photos →</a></p>
     </div>
   </section>
 
-  <section class="bg-sand">
+  <section>
     <div class="wrap">
       <span class="eyebrow">Events</span>
       <h2>Music for every occasion.</h2>
@@ -68,7 +80,7 @@ const upcoming = shows.slice(0, 3);
     </div>
   </section>
 
-  <section>
+  <section class="bg-sand">
     <div class="wrap split">
       <div>
         <span class="eyebrow">The sound</span>
@@ -77,13 +89,13 @@ const upcoming = shows.slice(0, 3);
         <ul class="chips">
           {sample.map(([t, a]) => <li>{t} <em>· {a}</em></li>)}
         </ul>
-        <a class="btn btn-ghost" href="/repertoire">Search all {site.songCount} songs</a>
+        <a class="btn btn-ghost" href="/repertoire">Browse all {site.songCount} songs</a>
       </div>
       <Img name="guitar-hands-wide" class="hands" alt="Sunny Raye's hands on her guitar, in a black dress against the greenery" />
     </div>
   </section>
 
-  <section class="bg-sand">
+  <section>
     <div class="wrap">
       <h2>Kind words</h2>
       <div class="quotes" style="margin-top:2rem">
@@ -97,7 +109,7 @@ const upcoming = shows.slice(0, 3);
     </div>
   </section>
 
-  <section>
+  <section class="bg-sand">
     <div class="wrap split reverse">
       <div>
         <span class="eyebrow">Also available</span>
@@ -110,7 +122,7 @@ const upcoming = shows.slice(0, 3);
   </section>
 
   {upcoming.length > 0 && (
-    <section class="bg-sand">
+    <section>
       <div class="wrap narrow">
         <span class="eyebrow">Come say hi</span>
         <h2>Upcoming public shows</h2>
