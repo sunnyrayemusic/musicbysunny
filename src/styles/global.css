@@ -116,8 +116,8 @@ section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
 .hero picture, .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(47,30,23,0) 30%, rgba(47,30,23,0.72) 100%), linear-gradient(90deg, rgba(47,30,23,0.45) 0%, rgba(47,30,23,0) 60%); }
 .hero .wrap { position: relative; z-index: 1; padding: 0 0 clamp(3rem, 8vw, 6rem); }
-.hero h1 { max-width: 13ch; color: var(--white); }
-.hero .lead { color: #f3eadf; max-width: 34rem; }
+.hero h1 { max-width: 12ch; font-size: clamp(2.6rem, 5.4vw, 4.4rem); color: var(--white); }
+.hero .lead { color: #f3eadf; max-width: 28rem; }
 .hero .eyebrow { color: #fff; font-size: 0.9rem; text-shadow: 0 1px 10px rgba(0,0,0,0.55); }
 
 /* Proof strip */
@@ -260,3 +260,4 @@ img[src*="wedding-couple"] { object-position: 15% center; border-radius: var(--r
 .gallery .shot { position: relative; margin: 0 0 1rem; break-inside: avoid; }
 .gallery .shot img { margin: 0; }
 .gallery .shot figcaption { position: absolute; right: 0.6rem; bottom: 0.5rem; font-size: 0.75rem; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
+.hero img.hero-aisle { object-position: 55% 60%; }
