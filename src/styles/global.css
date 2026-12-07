@@ -16,8 +16,8 @@
   --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --sans: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --wrap: 1180px;
-  --radius: 6px;
-  --arch: 600px 600px var(--radius) var(--radius);
+  --radius: 12px;
+  --arch: var(--radius); /* all photos: soft-cornered rectangles (Sunny, Dec 7) */
   --script: 'Pinyon Script', 'Snell Roundhand', cursive;
 }
 
@@ -156,7 +156,7 @@ section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
 .tile p { margin: 0; font-size: 0.95rem; color: #efe4d6; }
 .tile:hover { color: var(--white); }
 @media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .tiles { grid-template-columns: 1fr; } .tile { aspect-ratio: 4/3; border-radius: 220px 220px var(--radius) var(--radius); } }
+@media (max-width: 560px) { .tiles { grid-template-columns: 1fr; } .tile { aspect-ratio: 4/3; } }
 
 /* Song chips */
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 2rem; padding: 0; list-style: none; }
@@ -251,7 +251,7 @@ section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
 /* Handwritten signature (used sparingly) */
 .signature { font: 400 2.6rem/1 var(--script); color: var(--clay-dark); margin: 0.25rem 0 1.5rem; display: block; }
 .bg-olive .signature { color: var(--gold); }
-/* Wedding photo: people reach the edges, so it keeps soft corners instead of an arch */
+/* Wedding photo: keep Sunny and the couple in frame */
 img[src*="wedding-couple"] { object-position: 15% center; border-radius: var(--radius) !important; }
 .tile:has(img[src*="wedding-couple"]) { border-radius: var(--radius); }
 
