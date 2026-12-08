@@ -65,7 +65,7 @@ import { site, videos, testimonials, events } from '../data/site.js';
     <div class="wrap">
       <h2>Kind words</h2>
       <div class="quotes" style="margin-top:2rem">
-        {testimonials.slice(0, 2).map((q) => (
+        {testimonials.slice(0, 3).map((q) => (
           <figure class="quote">
             <blockquote>{q.quote}</blockquote>
             <figcaption><strong>{q.name}</strong>{[q.event, q.place].filter(Boolean).join(' · ')}</figcaption>
