@@ -18,8 +18,8 @@ export const nav = [
   { href: '/events', label: 'Weddings & Events' },
   { href: '/repertoire', label: 'Songs' },
   { href: '/watch', label: 'Photos & Videos' },
-  { href: '/sunny-and-pops', label: 'Sunny & Pops' },
   { href: '/about', label: 'About' },
+  { href: '/sunny-and-pops', label: 'Sunny & Pops' },
 ];
 
 // YouTube videos already on the current site. Titles to confirm with Sunny.
