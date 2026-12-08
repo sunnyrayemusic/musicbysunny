@@ -63,7 +63,15 @@ export const testimonials = [
 ];
 
 // Reviews for Sunny & Pops (shown on the Sunny & Pops page). Same format as above.
-export const duoTestimonials = [];
+export const duoTestimonials = [
+  {
+    quote:
+      "I would like to share how great it was having Sunny and Bob playing for our wedding!!! The happiest day of my life needed some live music and I think we made an amazing choice with them!!! Sunny sent me a playlist before the event and asked my husband and I if we had any requests for them to learn, we had some and they played them beautifully. They were on time to set up on the wedding day, and were very communicative to know our needs and to play any songs that our guests requested. We had them for the first 3 hours and they performed old and new romantic songs to make our day even more special. We also received many good comments from our guests and that's why I highly recommend them.",
+    name: 'Carolina T.',
+    place: 'Foster City',
+    event: 'Wedding',
+  },
+];
 
 export const events = [
   {

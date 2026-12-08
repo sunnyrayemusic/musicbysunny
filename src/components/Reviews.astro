@@ -14,7 +14,7 @@ const { list = [], title = 'Kind words', bg = 'bg-sand' } = Astro.props;
           </div>
         )}
       </div>
-      <div class="quotes quote-slider" tabindex="0" aria-label="Reviews">
+      <div class:list={["quotes quote-slider", { few: list.length < 3 }]} tabindex="0" aria-label="Reviews">
         {list.map((q) => (
           <figure class="quote">
             <blockquote>{q.quote}</blockquote>

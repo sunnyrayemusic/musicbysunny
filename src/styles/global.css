@@ -180,6 +180,7 @@ section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
 .quote-slider::-webkit-scrollbar { display: none; }
 .quote-slider .quote { flex: 0 0 calc((100% - 2.5rem) / 3); scroll-snap-align: start; }
 @media (max-width: 900px) { .quote-slider .quote { flex-basis: 85%; } }
+.quote-slider.few .quote { flex-basis: min(100%, 46rem); }
 
 /* Forms */
 .form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; }
