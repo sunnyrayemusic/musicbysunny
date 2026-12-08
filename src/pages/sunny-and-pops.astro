@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Video from '../components/Video.astro';
+import Reviews from '../components/Reviews.astro';
+import { duoTestimonials } from '../data/site.js';
 import songs from '../data/songs.json';
 const duo = songs.filter((s) => s.s === 'duo' || s.s === 'both');
 const want = ['fly me to the moon', 'moondance', 'just the two of us', 'girl from ipanema', 'night and day', 'my cherie amour', 'route 66', 'something stupid', 'ain\'t no sunshine', 'l-o-v-e', 'love'];
@@ -41,6 +43,8 @@ const picks = duo.filter((s) => want.includes(s.t.toLowerCase())).map((s) => s.t
       <img src="/img/duo-wedding-reception-1600.webp" srcset="/img/duo-wedding-reception-800.webp 800w, /img/duo-wedding-reception-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 50vw" alt="Sunny & Pops performing at a wedding reception as the newlyweds smile" loading="lazy" style="object-position:center 60%" />
     </div>
   </section>
+
+  <Reviews list={duoTestimonials} bg="" />
 
   <section>
     <div class="wrap" style="max-width:560px;text-align:center">

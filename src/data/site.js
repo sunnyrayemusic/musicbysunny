@@ -62,6 +62,9 @@ export const testimonials = [
   },
 ];
 
+// Reviews for Sunny & Pops (shown on the Sunny & Pops page). Same format as above.
+export const duoTestimonials = [];
+
 export const events = [
   {
     slug: 'weddings',

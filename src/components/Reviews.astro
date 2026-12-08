@@ -1,0 +1,40 @@
+---
+// Review slider. Pass a list of { quote, name, event, place }.
+const { list = [], title = 'Kind words', bg = 'bg-sand' } = Astro.props;
+---
+{list.length > 0 && (
+  <section class={bg}>
+    <div class="wrap" data-reviews>
+      <div class="slider-head">
+        <h2>{title}</h2>
+        {list.length > 1 && (
+          <div class="slider-btns">
+            <button type="button" class="slider-btn" data-dir="-1" aria-label="Previous review">←</button>
+            <button type="button" class="slider-btn" data-dir="1" aria-label="Next review">→</button>
+          </div>
+        )}
+      </div>
+      <div class="quotes quote-slider" tabindex="0" aria-label="Reviews">
+        {list.map((q) => (
+          <figure class="quote">
+            <blockquote>{q.quote}</blockquote>
+            <figcaption><strong>{q.name}</strong>{[q.event, q.place].filter(Boolean).join(' · ')}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+<script>
+  document.querySelectorAll<HTMLElement>('[data-reviews]').forEach((box) => {
+    const track = box.querySelector<HTMLElement>('.quote-slider');
+    box.querySelectorAll<HTMLButtonElement>('.slider-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (!track) return;
+        const card = track.querySelector<HTMLElement>('.quote');
+        const step = card ? card.offsetWidth + 20 : track.clientWidth;
+        track.scrollBy({ left: step * Number(b.dataset.dir), behavior: 'smooth' });
+      });
+    });
+  });
+</script>

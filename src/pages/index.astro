@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
 import Video from '../components/Video.astro';
+import Reviews from '../components/Reviews.astro';
 import BookingForm from '../components/BookingForm.astro';
 import { site, videos, testimonials, events } from '../data/site.js';
 
@@ -61,36 +62,7 @@ import { site, videos, testimonials, events } from '../data/site.js';
     </div>
   </section>
 
-  <section class="bg-sand">
-    <div class="wrap">
-      <div class="slider-head">
-        <h2>Kind words</h2>
-        <div class="slider-btns">
-          <button type="button" class="slider-btn" data-dir="-1" aria-label="Previous review">←</button>
-          <button type="button" class="slider-btn" data-dir="1" aria-label="Next review">→</button>
-        </div>
-      </div>
-      <div class="quotes quote-slider" id="quotes" tabindex="0" aria-label="Reviews">
-        {testimonials.map((q) => (
-          <figure class="quote">
-            <blockquote>{q.quote}</blockquote>
-            <figcaption><strong>{q.name}</strong>{[q.event, q.place].filter(Boolean).join(' · ')}</figcaption>
-          </figure>
-        ))}
-      </div>
-    </div>
-  </section>
-  <script>
-    const track = document.getElementById('quotes');
-    document.querySelectorAll<HTMLButtonElement>('.slider-btn').forEach((b) => {
-      b.addEventListener('click', () => {
-        if (!track) return;
-        const card = track.querySelector<HTMLElement>('.quote');
-        const step = card ? card.offsetWidth + 20 : track.clientWidth;
-        track.scrollBy({ left: step * Number(b.dataset.dir), behavior: 'smooth' });
-      });
-    });
-  </script>
+  <Reviews list={testimonials} />
 
   <section class="bg-olive" id="book">
     <div class="wrap split" style="align-items:start">
