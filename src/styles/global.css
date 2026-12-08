@@ -262,7 +262,7 @@ section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
 .signature { font: 400 2.6rem/1 var(--script); color: var(--clay-dark); margin: 0.25rem 0 1.5rem; display: block; }
 .bg-olive .signature { color: var(--gold); }
 /* Wedding photo: keep Sunny and the couple in frame */
-img[src*="wedding-couple"] { object-position: 15% center; border-radius: var(--radius) !important; }
+img[src*="wedding-couple"] { object-position: 15% 10%; border-radius: var(--radius) !important; }
 .tile:has(img[src*="wedding-couple"]) { border-radius: var(--radius); }
 
 .split img.hands { object-position: 62% center; }
@@ -272,3 +272,5 @@ img[src*="wedding-couple"] { object-position: 15% center; border-radius: var(--r
 .gallery .shot img { margin: 0; }
 .gallery .shot figcaption { position: absolute; right: 0.6rem; bottom: 0.5rem; font-size: 0.75rem; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
 .hero img.hero-aisle { object-position: 55% 60%; }
+/* Keep faces in frame when tall photos are cropped wide (phones, event rows) */
+img[src*="winery-lawn"], img[src*="portrait-path"] { object-position: center 25%; }
