@@ -55,7 +55,7 @@ export const testimonials = [
   },
   {
     quote:
-      'Sunny was super flexible. She let us pick songs for her set and offered to learn new ones before our reception. We got so many compliments from our guests.',
+      'Having Sunny play during our reception was fantastic. Sunny was amazing and was super flexible. She let us pick songs for her set and offered to learn new songs prior to our reception. We love that Sunny put her twist on songs, which was a great touch. We received lots of compliments about Sunny from our guests. Thanks for being a part of our special day, Sunny!',
     name: 'Chana & Viri',
     place: '',
     event: 'Wedding reception',

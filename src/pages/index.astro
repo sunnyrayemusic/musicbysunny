@@ -63,9 +63,15 @@ import { site, videos, testimonials, events } from '../data/site.js';
 
   <section class="bg-sand">
     <div class="wrap">
-      <h2>Kind words</h2>
-      <div class="quotes" style="margin-top:2rem">
-        {testimonials.slice(0, 3).map((q) => (
+      <div class="slider-head">
+        <h2>Kind words</h2>
+        <div class="slider-btns">
+          <button type="button" class="slider-btn" data-dir="-1" aria-label="Previous review">←</button>
+          <button type="button" class="slider-btn" data-dir="1" aria-label="Next review">→</button>
+        </div>
+      </div>
+      <div class="quotes quote-slider" id="quotes" tabindex="0" aria-label="Reviews">
+        {testimonials.map((q) => (
           <figure class="quote">
             <blockquote>{q.quote}</blockquote>
             <figcaption><strong>{q.name}</strong>{[q.event, q.place].filter(Boolean).join(' · ')}</figcaption>
@@ -74,6 +80,17 @@ import { site, videos, testimonials, events } from '../data/site.js';
       </div>
     </div>
   </section>
+  <script>
+    const track = document.getElementById('quotes');
+    document.querySelectorAll<HTMLButtonElement>('.slider-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (!track) return;
+        const card = track.querySelector<HTMLElement>('.quote');
+        const step = card ? card.offsetWidth + 20 : track.clientWidth;
+        track.scrollBy({ left: step * Number(b.dataset.dir), behavior: 'smooth' });
+      });
+    });
+  </script>
 
   <section class="bg-olive" id="book">
     <div class="wrap split" style="align-items:start">
