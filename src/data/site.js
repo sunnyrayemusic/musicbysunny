@@ -10,6 +10,7 @@ export const site = {
   area: 'San Francisco Bay Area',
   instagram: 'https://www.instagram.com/sunnyrayemusic/',
   tiktok: 'https://www.tiktok.com/@sunnyrayemusic',
+  patreon: 'https://www.patreon.com/musicbysunny',
   youtube: 'https://www.youtube.com/@sunnyrayemusic',
   spotify: 'https://open.spotify.com/search/Songs%20from%20the%20Beginning%20Sunny',
 };
