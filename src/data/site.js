@@ -18,6 +18,7 @@ export const nav = [
   { href: '/events', label: 'Weddings & Events' },
   { href: '/repertoire', label: 'Songs' },
   { href: '/watch', label: 'Photos & Videos' },
+  { href: '/sunny-and-pops', label: 'Sunny & Pops' },
   { href: '/about', label: 'About' },
 ];
 
@@ -27,7 +28,6 @@ export const videos = {
   more: [
     { id: 'clS9mLU3LOk', title: 'Night and Day (acoustic jazz cover)' },
     { id: 't79c2xyPBPI', title: 'American Boy (acoustic R&B cover)' },
-    { id: 'ZhRNCeKospk', title: 'Sunny & Pops' },
   ],
 };
 
@@ -69,7 +69,7 @@ export const events = [
     img: 'wedding-couple',
     short: 'Ceremony, cocktail hour and reception.',
     body: 'I’ve played weddings all over the Bay Area, from garden ceremonies to cocktail hours. We’ll talk ahead of time about your processional, your first-dance song and anything else that matters, and I’m happy to come to the walkthrough. On the day, I watch for my cues so you don’t have to.',
-    points: ['Custom processional and recessional', 'I’ll learn special requests', 'Venue walkthrough available', 'Solo, or with my dad on piano'],
+    points: ['Custom processional and recessional', 'I’ll learn special requests', 'Venue walkthrough available'],
   },
   {
     slug: 'wineries-restaurants',
@@ -106,7 +106,7 @@ export const events = [
   {
     slug: 'senior-communities',
     title: 'Retirement Communities',
-    img: 'sunny-and-pops',
+    img: 'meadow-bench',
     short: 'Songs your residents grew up with.',
     body: 'Sinatra, Ella, the Beatles, Motown and Carole King: music that brings back memories and gets residents singing along. I love these shows, and I think it shows.',
     points: ['Classics from the 1940s to the 1970s', 'Interactive and warm', 'Monthly residencies welcome'],

@@ -4,7 +4,7 @@ import songs from '../data/songs.json';
 import { site } from '../data/site.js';
 const genres = ['Pop', 'Soul & R&B', 'Jazz & Standards', 'Rock & Classics', 'Folk & Singer-Songwriter', 'Latin & Bossa Nova', 'Country', 'Holiday'];
 ---
-<Base title="Song List" description={`Search Sunny Raye's ${site.songCount} song repertoire: soul, R&B, Motown, jazz standards, bossa nova, classic rock and modern pop. Filter by wedding songs, holiday songs and the Sunny & Pops duo.`}>
+<Base title="Song List" description={`Search Sunny Raye's ${site.songCount} song repertoire: soul, R&B, Motown, jazz standards, bossa nova, classic rock and modern pop. Filter by wedding songs and holiday songs.`}>
   <header class="page-head">
     <div class="wrap">
       <span class="eyebrow">Repertoire</span>
@@ -18,11 +18,6 @@ const genres = ['Pop', 'Soul & R&B', 'Jazz & Standards', 'Rock & Classics', 'Fol
       <div class="rep-tools">
         <label class="sr-only" for="q">Search songs</label>
         <input id="q" type="search" placeholder="Search a song or artist, e.g. Stevie Wonder" autocomplete="off" />
-        <div class="seg" role="group" aria-label="Which act">
-          <button data-set="all" aria-pressed="true">All</button>
-          <button data-set="solo" aria-pressed="false">Sunny solo</button>
-          <button data-set="duo" aria-pressed="false">Sunny &amp; Pops</button>
-        </div>
       </div>
       <div class="filters" role="group" aria-label="Filter by style">
         <button data-g="" aria-pressed="true">All styles</button>
@@ -51,8 +46,12 @@ const genres = ['Pop', 'Soul & R&B', 'Jazz & Standards', 'Rock & Classics', 'Fol
     const q = document.getElementById('q') as HTMLInputElement;
     const count = document.getElementById('count')!;
     const params = new URLSearchParams(location.search);
-    let set = params.get('set') || 'all';
+    let set = params.get('set') || 'solo';
     let g = '';
+    if (set === 'duo') {
+      const h = document.querySelector('.page-head h1');
+      if (h) h.textContent = 'Sunny & Pops song list';
+    }
     function render() {
       const term = q.value.trim().toLowerCase();
       let n = 0;
