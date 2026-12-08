@@ -70,6 +70,12 @@ export const duoTestimonials = [
     name: 'Carolina T.',
     place: 'Foster City',
     event: 'Wedding',
+  },  {
+    quote:
+      'Sunny & Pops played and sang at my husband’s 75th birthday party. We loved their music, and so did our guests. I would recommend them without hesitation. Good music and good people.',
+    name: 'Victoria B.',
+    place: 'Palo Alto',
+    event: '75th birthday party',
   },
 ];
 
