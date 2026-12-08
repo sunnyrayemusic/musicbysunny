@@ -274,3 +274,4 @@ img[src*="wedding-couple"] { object-position: 15% 10%; border-radius: var(--radi
 .hero img.hero-aisle { object-position: 55% 60%; }
 /* Keep faces in frame when tall photos are cropped wide (phones, event rows) */
 img[src*="winery-lawn"], img[src*="portrait-path"] { object-position: center 25%; }
+.split img.square { aspect-ratio: 1/1; }

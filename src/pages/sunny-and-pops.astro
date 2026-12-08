@@ -40,18 +40,10 @@ const picks = duo.filter((s) => want.includes(s.t.toLowerCase())).map((s) => s.t
         <ul class="chips">{picks.map((p) => <li>{p}</li>)}</ul>
         <a class="btn btn-ghost" href="/repertoire?set=duo">See the full duo song list</a>
       </div>
-      <img src="/img/duo-wedding-reception-1600.webp" srcset="/img/duo-wedding-reception-800.webp 800w, /img/duo-wedding-reception-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 50vw" alt="Sunny & Pops performing at a wedding reception as the newlyweds smile" loading="lazy" style="object-position:center 60%" />
+      <img src="/img/duo-couch-800.webp" alt="Sunny Raye and her dad, Bob Jay, smiling on the couch at home with his acoustic guitar" loading="lazy" />
     </div>
   </section>
 
   <Reviews list={duoTestimonials} bg="" />
 
-  <section>
-    <div class="wrap" style="max-width:560px;text-align:center">
-      <img src="/img/duo-couch-800.webp" alt="Sunny Raye and her dad, Bob Jay, smiling on the couch at home with his acoustic guitar" loading="lazy" style="width:100%;border-radius:var(--radius)" />
-      <div class="btn-row" style="justify-content:center;margin-top:2rem">
-        <a class="btn btn-primary" href="/book?act=duo">Book Sunny &amp; Pops</a>
-      </div>
-    </div>
-  </section>
 </Base>

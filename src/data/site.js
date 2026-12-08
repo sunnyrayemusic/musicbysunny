@@ -134,6 +134,7 @@ export const events = [
 // Photo gallery (shown on the Photos & Videos page). [file name, description, photographer credit (optional)]
 export const photos = [
   ['garden-flowers-wide', 'Sunny Raye playing guitar in a garden between flower arrangements'],
+  ['wedding-candlelit', 'Sunny Raye playing guitar beside a laughing bride and groom at a candlelit reception'],
   ['smile-closeup', 'Sunny Raye smiling at the microphone'],
   ['portrait-path', 'Sunny Raye with her guitar on a sunny garden path'],
   ['guitar-detail', 'Close-up of Sunny Raye’s hands on her mahogany guitar'],
