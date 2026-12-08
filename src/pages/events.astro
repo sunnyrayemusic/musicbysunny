@@ -1,15 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
-import { events, testimonials } from '../data/site.js';
-const wedding = testimonials[0];
+import { events } from '../data/site.js';
 ---
 <Base title="Live Music for Weddings, Wineries & Events" description="Hire Sunny Raye for live acoustic music at Bay Area weddings, wineries, restaurants, private parties, corporate events, hotels and retirement communities.">
   <header class="page-head">
     <div class="wrap">
       <span class="eyebrow">Events</span>
       <h1>Live music, shaped around your event.</h1>
-      <p class="lead narrow">Every booking starts with a conversation about your guests, your space and the feeling you want in the room. Here’s what that looks like for the events I play most.</p>
+      <p class="lead narrow">Every set is planned around your guests and your space.</p>
     </div>
   </header>
 
@@ -18,13 +17,8 @@ const wedding = testimonials[0];
       <article class="event" id={e.slug}>
         <Img name={e.img} alt={`Sunny Raye performing, ${e.title.toLowerCase()}`} />
         <div>
-          <span class="eyebrow">{e.short}</span>
           <h2>{e.title}</h2>
           <p>{e.body}</p>
-          <ul>{e.points.map((p) => <li>{p}</li>)}</ul>
-          {e.slug === 'weddings' && (
-            <p style="font-family:var(--serif);font-size:1.1rem;margin-top:1.25rem">“{wedding.quote}” <span style="font-family:var(--sans);font-size:0.9rem;color:var(--muted)">{wedding.name}, {wedding.place}</span></p>
-          )}
           <a class="btn btn-primary" href={`/book?type=${encodeURIComponent(e.title)}`}>Ask about your date</a>
         </div>
       </article>
@@ -36,10 +30,10 @@ const wedding = testimonials[0];
       <span class="eyebrow">How it works</span>
       <h2>Booking is simple.</h2>
       <ol style="padding-left:1.2rem">
-        <li><strong>Send an inquiry</strong> with your date, location and type of event.</li>
-        <li><strong>Get a quote.</strong> I’ll reply with availability and pricing.</li>
-        <li><strong>Plan the music.</strong> Share must-play songs, moments and anything to skip.</li>
-        <li><strong>Enjoy the day.</strong> I bring my own sound system, arrive early to set up and take care of the rest.</li>
+        <li><strong>Send your date.</strong></li>
+        <li><strong>Get a quote.</strong></li>
+        <li><strong>Pick your songs.</strong></li>
+        <li><strong>Enjoy the day.</strong></li>
       </ol>
       <a class="btn btn-primary" href="/book" style="margin-top:1rem">Start with your date</a>
     </div>

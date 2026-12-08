@@ -68,7 +68,7 @@ export const events = [
     title: 'Weddings',
     img: 'wedding-couple',
     short: 'Ceremony, cocktail hour and reception.',
-    body: 'I’ve played weddings all over the Bay Area, from garden ceremonies to cocktail hours. We’ll talk ahead of time about your processional, your first-dance song and anything else that matters, and I’m happy to come to the walkthrough. On the day, I watch for my cues so you don’t have to.',
+    body: 'Ceremony, cocktail hour and reception, planned around the songs that matter to you.',
     points: ['Custom processional and recessional', 'I’ll learn special requests', 'Venue walkthrough available'],
   },
   {
@@ -76,7 +76,7 @@ export const events = [
     title: 'Wineries & Restaurants',
     img: 'winery-lawn',
     short: 'Warm, relaxed music for dinners and tastings.',
-    body: 'For tasting rooms and dining rooms, I keep the volume right and the mood relaxed: Norah Jones and Sade during dinner, a little more Stevie Wonder and Motown as the evening loosens up. You can catch me the first Friday of every month at La Lanterna in San Mateo.',
+    body: 'Relaxed jazz, soul and pop at the right volume. Catch me the first Friday of every month at La Lanterna in San Mateo.',
     points: ['I read the room and adjust the volume', 'Recurring dates welcome'],
   },
   {
@@ -84,7 +84,7 @@ export const events = [
     title: 'Private Parties',
     img: 'wedding-ceremony-outdoor',
     short: 'Birthdays, anniversaries and backyard gatherings.',
-    body: 'I take requests, get people singing along and know when to keep it low so the conversation can carry. Send me a few of the guest of honor’s favorite songs and I’ll build the set around them.',
+    body: 'Live requests and sing-along favorites, built around the guest of honor.',
     points: ['Live requests welcome', 'Sing-along favorites', 'Indoor or outdoor'],
   },
   {
@@ -92,7 +92,7 @@ export const events = [
     title: 'Corporate Events',
     img: 'portrait-path',
     short: 'Receptions, holiday parties and client dinners.',
-    body: 'I make the music the easy part of your event. I bring my own sound system, arrive early, set up quietly and play a set that fits the room, from a jazz-standards reception to an upbeat holiday party. Clear communication and on-time setup, every time.',
+    body: 'Polished and on time, with my own sound system.',
     points: ['Professional sound system included', 'On-time, quiet setup', 'Holiday repertoire'],
   },
   {
@@ -100,7 +100,7 @@ export const events = [
     title: 'Hotels & Lounges',
     img: 'winery-patio',
     short: 'Lobby, lounge and patio music.',
-    body: 'Jazz standards, bossa nova and soulful covers that make a lobby or patio feel like somewhere guests want to stay.',
+    body: 'Jazz standards, bossa nova and soulful covers for lobbies, lounges and patios.',
     points: ['Jazz and bossa nova sets', 'Flexible set lengths'],
   },
   {
@@ -108,7 +108,7 @@ export const events = [
     title: 'Retirement Communities',
     img: 'meadow-bench',
     short: 'Songs your residents grew up with.',
-    body: 'Sinatra, Ella, the Beatles, Motown and Carole King: music that brings back memories and gets residents singing along. I love these shows, and I think it shows.',
+    body: 'Sinatra, Ella, the Beatles and Motown, the songs your residents love.',
     points: ['Classics from the 1940s to the 1970s', 'Interactive and warm', 'Monthly residencies welcome'],
   },
 ];

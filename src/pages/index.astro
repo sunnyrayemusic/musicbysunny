@@ -19,7 +19,7 @@ const upcoming = shows.slice(0, 3);
     <div class="wrap">
       <span class="eyebrow">San Francisco Bay Area</span>
       <h1>Live acoustic music to elevate the moment.</h1>
-      <p class="lead">Bay Area singer and guitarist rooted in jazz, soul and pop, for weddings, wineries, restaurants and private events.</p>
+      <p class="lead">Jazz, soul and pop for weddings, wineries and private events.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/book">Check your date</a>
         <a class="btn btn-ghost" href="#watch">Watch me play</a>
@@ -27,24 +27,13 @@ const upcoming = shows.slice(0, 3);
     </div>
   </section>
 
-  <div class="proof">
-    <div class="wrap">
-      <ul>
-        <li><strong>{site.years}</strong><span>years performing</span></li>
-        <li><strong>{site.songCount}</strong><span>songs, five decades</span></li>
-        <li><strong>Every event</strong><span>weddings to wineries</span></li>
-        <li><strong>Bay Area</strong><span>SF to wine country</span></li>
-      </ul>
-    </div>
-  </div>
 
   <section class="hello">
     <div class="wrap split">
-      <Img name="portrait-smile" alt="Sunny Raye smiling with her guitar on a sunny day" />
+      <Img name="bw-portrait" class="hello-bw" alt="Black and white portrait of Sunny Raye in a meadow with her guitar on her back" />
       <div>
         <h2>Hi, I’m Sunny.</h2>
-        <p class="lead">I’ve been performing for more than 20 years, at weddings, wineries, restaurants, corporate events and private celebrations across the Bay Area.</p>
-        <p>Whether it’s a quiet dinner or your wedding day, I want the music to feel personal to you. Tell me the songs that matter and I’ll take care of the rest.</p>
+        <p class="lead">20+ years of soulful acoustic music at weddings, wineries and celebrations across the Bay Area.</p>
         <a class="btn btn-ghost" href="/about">More about me</a>
       </div>
     </div>
@@ -60,7 +49,7 @@ const upcoming = shows.slice(0, 3);
           {videos.more.slice(0, 2).map((v) => <Video id={v.id} title={v.title} />)}
         </div>
       </div>
-      <p style="margin-top:1.25rem"><a href="/watch">See more videos and photos →</a></p>
+      <p style="margin-top:1.25rem"><a href="/watch">More videos →</a></p>
     </div>
   </section>
 
@@ -68,12 +57,11 @@ const upcoming = shows.slice(0, 3);
     <div class="wrap">
       <span class="eyebrow">Events</span>
       <h2>Music for every occasion.</h2>
-      <p class="lead narrow">Perfect for weddings, corporate events and every celebration in between, plus wineries, restaurants and cafés. I plan every set around your event.</p>
-      <div class="tiles" style="margin-top:2.5rem">
+      <div class="tiles" style="margin-top:2rem">
         {events.map((e) => (
           <a class="tile" href={`/events#${e.slug}`}>
             <Img name={e.img} alt="" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" />
-            <div><h3>{e.title}</h3><p>{e.short}</p></div>
+            <div><h3>{e.title}</h3></div>
           </a>
         ))}
       </div>
@@ -85,9 +73,8 @@ const upcoming = shows.slice(0, 3);
       <div>
         <span class="eyebrow">The sound</span>
         <h2>Stevie Wonder to Sinatra to Sabrina Carpenter.</h2>
-        <p>My sound is rooted in jazz, soul, R&amp;B and classic pop, inspired by Stevie Wonder, Carole King, Norah Jones and Jason Mraz. My sets move easily between all of it, plus the modern pop your younger guests know every word to.</p>
         <ul class="chips">
-          {sample.map(([t, a]) => <li>{t} <em>· {a}</em></li>)}
+          {sample.slice(0, 6).map(([t, a]) => <li>{t} <em>· {a}</em></li>)}
         </ul>
         <a class="btn btn-ghost" href="/repertoire">Browse all {site.songCount} songs</a>
       </div>
@@ -99,7 +86,7 @@ const upcoming = shows.slice(0, 3);
     <div class="wrap">
       <h2>Kind words</h2>
       <div class="quotes" style="margin-top:2rem">
-        {testimonials.slice(0, 3).map((q) => (
+        {testimonials.slice(0, 2).map((q) => (
           <figure class="quote">
             <blockquote>{q.quote}</blockquote>
             <figcaption><strong>{q.name}</strong>{[q.event, q.place].filter(Boolean).join(' · ')}</figcaption>
@@ -133,7 +120,6 @@ const upcoming = shows.slice(0, 3);
       <div>
         <span class="eyebrow">Book</span>
         <h2>Tell me about your event.</h2>
-        <p class="lead">Share a few details and I’ll get back to you with availability and a quote.</p>
       </div>
       <BookingForm compact />
     </div>

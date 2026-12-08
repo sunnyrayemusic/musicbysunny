@@ -256,6 +256,7 @@ img[src*="wedding-couple"] { object-position: 15% center; border-radius: var(--r
 .tile:has(img[src*="wedding-couple"]) { border-radius: var(--radius); }
 
 .split img.hands { object-position: 62% center; }
+.split img.hello-bw { object-position: 52% center; }
 
 .gallery .shot { position: relative; margin: 0 0 1rem; break-inside: avoid; }
 .gallery .shot img { margin: 0; }
