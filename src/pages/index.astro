@@ -4,14 +4,7 @@ import Img from '../components/Img.astro';
 import Video from '../components/Video.astro';
 import BookingForm from '../components/BookingForm.astro';
 import { site, videos, testimonials, events } from '../data/site.js';
-import { shows } from '../data/shows.js';
 
-const sample = [
-  ['Isn’t She Lovely', 'Stevie Wonder'], ['Fly Me to the Moon', 'Frank Sinatra'], ['Valerie', 'Amy Winehouse'],
-  ['Don’t Know Why', 'Norah Jones'], ['My Girl', 'The Temptations'], ['Here Comes the Sun', 'The Beatles'],
-  ['Smooth Operator', 'Sade'], ['Levitating', 'Dua Lipa'], ['Girl from Ipanema', 'Jobim'], ['It’s Too Late', 'Carole King'],
-];
-const upcoming = shows.slice(0, 3);
 ---
 <Base>
   <section class="hero">
@@ -33,7 +26,7 @@ const upcoming = shows.slice(0, 3);
       <Img name="bw-portrait" class="hello-bw" alt="Black and white portrait of Sunny Raye in a meadow with her guitar on her back" />
       <div>
         <h2>Hi, I’m Sunny.</h2>
-        <p class="lead">20+ years of soulful acoustic music at weddings, wineries and celebrations across the Bay Area.</p>
+        <p class="lead">I’ve been performing for over 20 years, with a sound rooted in Stevie Wonder, Carole King and Norah Jones.</p>
         <a class="btn btn-ghost" href="/about">More about me</a>
       </div>
     </div>
@@ -57,6 +50,7 @@ const upcoming = shows.slice(0, 3);
     <div class="wrap">
       <span class="eyebrow">Events</span>
       <h2>Music for every occasion.</h2>
+      <p class="lead narrow">Perfect for weddings, corporate events and every celebration in between, plus wineries, restaurants and cafés.</p>
       <div class="tiles" style="margin-top:2rem">
         {events.map((e) => (
           <a class="tile" href={`/events#${e.slug}`}>
@@ -69,20 +63,6 @@ const upcoming = shows.slice(0, 3);
   </section>
 
   <section class="bg-sand">
-    <div class="wrap split">
-      <div>
-        <span class="eyebrow">The sound</span>
-        <h2>Stevie Wonder to Sinatra to Sabrina Carpenter.</h2>
-        <ul class="chips">
-          {sample.slice(0, 6).map(([t, a]) => <li>{t} <em>· {a}</em></li>)}
-        </ul>
-        <a class="btn btn-ghost" href="/repertoire">Browse all {site.songCount} songs</a>
-      </div>
-      <Img name="guitar-hands-wide" class="hands" alt="Sunny Raye's hands on her guitar, in a black dress against the greenery" />
-    </div>
-  </section>
-
-  <section>
     <div class="wrap">
       <h2>Kind words</h2>
       <div class="quotes" style="margin-top:2rem">
@@ -95,25 +75,6 @@ const upcoming = shows.slice(0, 3);
       </div>
     </div>
   </section>
-
-
-  {upcoming.length > 0 && (
-    <section class="bg-sand">
-      <div class="wrap narrow">
-        <span class="eyebrow">Come say hi</span>
-        <h2>Upcoming public shows</h2>
-        <ul class="shows" style="margin-top:1.5rem">
-          {upcoming.map((s) => (
-            <li>
-              <time datetime={s.date}>{s.label}</time>
-              <div><strong>{s.venue}</strong><div class="where">{s.city}</div></div>
-              {s.link && <a href={s.link} rel="noopener">Details</a>}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )}
 
   <section class="bg-olive" id="book">
     <div class="wrap split" style="align-items:start">
