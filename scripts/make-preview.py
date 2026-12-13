@@ -25,6 +25,11 @@ if os.path.isdir('preview/_astro'):
         s = open(f).read().replace('"_astro/', '"assets/')
         open(f, 'w').write(s)
 
+# Scripts that point at /img/ need relative paths in the preview too.
+for f in glob.glob('preview/assets/*.js'):
+    s = open(f).read()
+    open(f, 'w').write(s.replace('`/img/', '`img/').replace('"/img/', '"img/'))
+
 # Optional: show a snapshot of the gig feed in the preview (the preview can't call the live feed).
 # Usage: SHOWS_SNAPSHOT=/path/to/shows.json python3 scripts/make-preview.py
 snap = os.environ.get('SHOWS_SNAPSHOT')
