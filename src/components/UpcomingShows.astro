@@ -25,7 +25,7 @@ const FIRST = 6;
   </dialog>
 </section>
 <script>
-  type Show = { date: string; city?: string; title: string; time?: string; map?: string };
+  type Show = { date: string; city?: string; title: string; time?: string; address?: string; map?: string };
   const box = document.getElementById('shows') as HTMLElement | null;
   const PHOTO = '/img/portrait-smile-1600.webp';
 
@@ -89,13 +89,20 @@ const FIRST = 6;
     g.font = '600 76px "Cormorant Garamond", Georgia, serif';
     g.fillText(longDate(s), W / 2, PH + 200);
 
+    let y = PH + 200;
+    if (s.time) {
+      g.fillStyle = '#5a3f34';
+      g.font = '400 40px Jost, sans-serif';
+      g.fillText(s.time, W / 2, (y += 64), W - 120);
+    }
     g.fillStyle = '#2f1e17';
-    g.font = '500 40px Jost, sans-serif';
-    g.fillText([s.time, s.title].filter(Boolean).join(' · '), W / 2, PH + 278, W - 120);
-    if (s.city) {
+    g.font = '500 42px Jost, sans-serif';
+    g.fillText(s.title, W / 2, (y += 66), W - 120);
+    const addr = s.address || s.city;
+    if (addr) {
       g.fillStyle = '#6b574b';
-      g.font = '400 34px Jost, sans-serif';
-      g.fillText(s.city, W / 2, PH + 330);
+      g.font = '400 32px Jost, sans-serif';
+      g.fillText(addr, W / 2, (y += 50), W - 120);
     }
 
     g.strokeStyle = '#d1a65a';
@@ -121,7 +128,7 @@ const FIRST = 6;
     save.download = name;
     current = {
       file: new File([blob], name, { type: 'image/png' }),
-      text: `Sunny Raye live · ${longDate(s)}${s.time ? ', ' + s.time : ''} · ${s.title}${s.city ? ', ' + s.city : ''}`,
+      text: `Sunny Raye live · ${longDate(s)}${s.time ? ', ' + s.time : ''} · ${s.title}${s.address || s.city ? ', ' + (s.address || s.city) : ''}`,
     };
     const share = dlg.querySelector<HTMLButtonElement>('.flyer-share')!;
     share.hidden = !(navigator.canShare && navigator.canShare({ files: [current.file] }));

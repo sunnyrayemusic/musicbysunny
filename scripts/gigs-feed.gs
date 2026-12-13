@@ -3,7 +3,8 @@
  *
  * Reads Sunny's private GIGS calendar and publishes ONLY what the website may show:
  *   - every gig:  date + city + "Private event"
- *   - a gig whose notes contain the word PUBLIC: also the venue name, start time and a Google Maps link
+ *   - a gig whose notes contain the word PUBLIC: also the venue name and address, start and end time,
+ *     and a Google Maps link
  *     (the website turns those into a shareable flyer by itself)
  * Client names, addresses, notes and guests never leave this script.
  *
@@ -39,6 +40,7 @@ function doGet() {
       notes: e.getDescription(),
       date: Utilities.formatDate(start, TIME_ZONE, 'yyyy-MM-dd'),
       time: e.isAllDayEvent() ? '' : Utilities.formatDate(start, TIME_ZONE, 'h:mm a'),
+      end: e.isAllDayEvent() ? '' : Utilities.formatDate(e.getEndTime(), TIME_ZONE, 'h:mm a'),
     }));
   }
   var body = JSON.stringify({ shows: shows });
@@ -56,7 +58,8 @@ function publicShow(ev) {
   var show = { date: ev.date, city: cityOf(ev.location), title: 'Private event' };
   if (isPublic) {
     show.title = venueOf(ev.title, ev.location);
-    show.time = ev.time || '';
+    show.time = timeRange(ev.time, ev.end);
+    show.address = addressOf(ev.location);
     var place = String(ev.location || '').replace(/\s*\n\s*/g, ', ').trim();
     if (place) show.map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place);
   }
@@ -79,6 +82,24 @@ function cityOf(location) {
     }
   }
   return '';
+}
+
+/** "5:30 PM" + "8:30 PM" -> "5:30 – 8:30 PM"; "11:00 AM" + "1:00 PM" -> "11:00 AM – 1:00 PM". */
+function timeRange(start, end) {
+  if (!start) return '';
+  if (!end || end === start) return start;
+  var a = start.split(' '), b = end.split(' ');
+  return (a[1] === b[1] ? a[0] : start) + ' – ' + end;
+}
+
+/** Street address for PUBLIC gigs: the location without the place name and country. */
+function addressOf(location) {
+  var lines = String(location || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+  if (lines.length > 1 && !/\d/.test(lines[0])) lines.shift();
+  return lines.join(', ')
+    .replace(/,?\s*(United States|USA)$/i, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
 }
 
 /** Venue for PUBLIC gigs: the place name Google adds on the first line, else the title. */
