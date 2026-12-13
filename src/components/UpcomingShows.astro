@@ -1,0 +1,67 @@
+---
+// Upcoming shows, read live from Sunny's GIGS calendar through the gig feed
+// (scripts/gigs-feed.gs). The feed only ever sends date, city and "Private event";
+// gigs marked PUBLIC in their notes also send venue, time and a Maps link.
+// The section stays hidden until the feed answers with at least one show.
+import { site } from '../data/site.js';
+const FIRST = 6;
+---
+<section id="shows" hidden data-feed={site.gigsFeed} data-first={FIRST}>
+  <div class="wrap">
+    <span class="eyebrow">Calendar</span>
+    <h2>Upcoming shows</h2>
+    <ul class="shows" style="margin-top:1.5rem"></ul>
+    <button type="button" class="btn btn-ghost shows-more" hidden>More dates</button>
+  </div>
+</section>
+<script>
+  type Show = { date: string; city?: string; title: string; time?: string; map?: string; photo?: string };
+  const box = document.getElementById('shows') as HTMLElement | null;
+
+  function esc(s: string) {
+    return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  }
+
+  function render(all: Show[]) {
+    const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+    const list = all.filter((s) => s.date >= today);
+    if (!box || !list.length) return;
+    const first = Number(box.dataset.first) || 6;
+    const ul = box.querySelector('ul')!;
+    ul.innerHTML = list
+      .map((s, i) => {
+        const d = new Date(s.date + 'T12:00:00');
+        // The date tile already shows month + day, so the text line then only needs the weekday.
+        const label = s.photo
+          ? d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
+          : d.toLocaleDateString('en-US', { weekday: 'long' });
+        const where = [s.city, s.time].filter(Boolean).map((x) => esc(x!)).join(' · ');
+        const map = s.map && /^https:\/\/www\.google\.com\/maps\//.test(s.map)
+          ? `<a class="btn btn-ghost" href="${esc(s.map)}" target="_blank" rel="noopener">Map</a>` : '';
+        const thumb = s.photo && /^https:\/\/drive\.google\.com\/thumbnail\?/.test(s.photo)
+          ? `<img class="show-thumb" src="${esc(s.photo)}" alt="" loading="lazy">`
+          : `<span class="show-thumb show-date" aria-hidden="true"><small>${d.toLocaleDateString('en-US', { month: 'short' })}</small>${d.getDate()}</span>`;
+        return `<li${i >= first ? ' hidden' : ''}>${thumb}<div><time datetime="${esc(s.date)}">${label}</time>` +
+          `<strong>${esc(s.title)}</strong>${where ? `<div class="where">${where}</div>` : ''}</div>${map}</li>`;
+      })
+      .join('');
+    const more = box.querySelector<HTMLButtonElement>('.shows-more')!;
+    if (list.length > first) {
+      more.hidden = false;
+      more.addEventListener('click', () => {
+        ul.querySelectorAll('li[hidden]').forEach((li) => li.removeAttribute('hidden'));
+        more.hidden = true;
+      });
+    }
+    box.hidden = false;
+  }
+
+  const snapshot = (window as any).SHOWS_SNAPSHOT as Show[] | undefined;
+  if (snapshot) render(snapshot);
+  else if (box?.dataset.feed) {
+    fetch(box.dataset.feed)
+      .then((r) => r.json())
+      .then((d) => render(d.shows || []))
+      .catch(() => {});
+  }
+</script>

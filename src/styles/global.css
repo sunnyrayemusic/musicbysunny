@@ -199,10 +199,16 @@ section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
 
 /* Upcoming shows */
 .shows { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-.shows li { display: grid; grid-template-columns: 140px 1fr auto; gap: 1rem; align-items: center; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
-.shows time { font: 500 1.2rem var(--serif); color: var(--clay); }
+.shows li { display: grid; grid-template-columns: 76px 1fr auto; gap: 1.25rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.shows time { display: block; font: 500 1.15rem/1.3 var(--serif); color: var(--clay); }
+.shows strong { display: block; font-weight: 500; }
 .shows .where { color: var(--muted); font-size: 0.95rem; }
-@media (max-width: 600px) { .shows li { grid-template-columns: 1fr; gap: 0.25rem; } }
+.show-thumb { width: 76px; height: 76px; border-radius: var(--radius); object-fit: cover; }
+.show-date { display: grid; place-content: center; text-align: center; background: var(--sand); color: var(--clay-dark); font: 500 1.9rem/1 var(--serif); }
+.show-date small { display: block; font: 600 0.7rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--clay); margin-bottom: 0.3rem; }
+.shows .btn { padding: 0.55rem 1rem; font-size: 0.9rem; }
+.shows-more { margin-top: 1.5rem; background: none; cursor: pointer; }
+@media (max-width: 600px) { .shows li { grid-template-columns: 64px 1fr; gap: 1rem; } .show-thumb { width: 64px; height: 64px; } .shows .btn { grid-column: 2; justify-self: start; } }
 
 /* Page header */
 .page-head { padding: clamp(3.5rem, 8vw, 6rem) 0 clamp(2rem, 5vw, 3.5rem); }

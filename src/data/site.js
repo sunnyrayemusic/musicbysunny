@@ -12,6 +12,8 @@ export const site = {
   tiktok: 'https://www.tiktok.com/@sunnyrayemusic',
   patreon: 'https://www.patreon.com/musicbysunny',
   youtube: 'https://www.youtube.com/@sunnyrayemusic',
+  // Web app URL of the gig feed (scripts/gigs-feed.gs). Empty = shows section stays hidden.
+  gigsFeed: '',
   spotify: 'https://open.spotify.com/search/Songs%20from%20the%20Beginning%20Sunny',
 };
 

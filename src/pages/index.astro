@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
 import Video from '../components/Video.astro';
 import Reviews from '../components/Reviews.astro';
+import UpcomingShows from '../components/UpcomingShows.astro';
 import BookingForm from '../components/BookingForm.astro';
 import { site, videos, testimonials, events } from '../data/site.js';
 
@@ -63,6 +64,8 @@ import { site, videos, testimonials, events } from '../data/site.js';
   </section>
 
   <Reviews list={testimonials} />
+
+  <UpcomingShows />
 
   <section class="bg-olive" id="book">
     <div class="wrap split" style="align-items:start">

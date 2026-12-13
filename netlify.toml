@@ -29,7 +29,7 @@
   status = 301
 [[redirects]]
   from = "/shows"
-  to = "/"
+  to = "/#shows"
   status = 301
 [[redirects]]
   from = "/song-list"

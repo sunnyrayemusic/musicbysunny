@@ -24,3 +24,12 @@ if os.path.isdir('preview/_astro'):
     for f in glob.glob('preview/*.html'):
         s = open(f).read().replace('"_astro/', '"assets/')
         open(f, 'w').write(s)
+
+# Optional: show a snapshot of the gig feed in the preview (the preview can't call the live feed).
+# Usage: SHOWS_SNAPSHOT=/path/to/shows.json python3 scripts/make-preview.py
+snap = os.environ.get('SHOWS_SNAPSHOT')
+if snap and os.path.exists(snap):
+    data = open(snap).read().replace('</', '<\\/')
+    f = 'preview/index.html'
+    s = open(f).read().replace('</head>', f'<script>window.SHOWS_SNAPSHOT={data}</script></head>', 1)
+    open(f, 'w').write(s)
