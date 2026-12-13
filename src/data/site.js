@@ -152,3 +152,11 @@ export const photos = [
   ['bw-portrait', 'Black and white portrait of Sunny Raye with her guitar on her back', 'Olivia Moir'],
   ['meadow-walking', 'Sunny Raye walking through a meadow playing guitar', 'Olivia Moir'],
 ];
+
+// Flyer photo for public gigs, picked by a type word in the calendar notes
+// (e.g. "PUBLIC BREWERY"). pos = which part of the photo to keep in the thumbnail.
+export const flyerPhotos = {
+  default: { img: 'portrait-smile', pos: '50% 20%', top: 0.18 },
+  brewery: { img: 'live-bar', pos: '68% 20%', top: 0.03 },
+  bar: { img: 'live-bar', pos: '68% 20%', top: 0.03 },
+};

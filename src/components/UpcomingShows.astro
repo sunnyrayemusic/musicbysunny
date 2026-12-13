@@ -5,10 +5,10 @@
 // Public gigs get a flyer drawn in the browser from one template, so new gigs
 // never need a new image or a site deploy.
 // The section stays hidden until the feed answers with at least one show.
-import { site } from '../data/site.js';
+import { site, flyerPhotos } from '../data/site.js';
 const FIRST = 6;
 ---
-<section id="shows" hidden data-feed={site.gigsFeed} data-first={FIRST}>
+<section id="shows" hidden data-feed={site.gigsFeed} data-first={FIRST} data-photos={JSON.stringify(flyerPhotos)}>
   <div class="wrap">
     <span class="eyebrow">Calendar</span>
     <h2>Upcoming shows</h2>
@@ -25,9 +25,11 @@ const FIRST = 6;
   </dialog>
 </section>
 <script>
-  type Show = { date: string; city?: string; title: string; time?: string; address?: string; map?: string };
+  type Show = { date: string; city?: string; title: string; time?: string; address?: string; map?: string; kind?: string };
+  type Photo = { img: string; pos: string; top: number };
   const box = document.getElementById('shows') as HTMLElement | null;
-  const PHOTO = '/img/portrait-smile-1600.webp';
+  const PHOTOS: Record<string, Photo> = JSON.parse(box?.dataset.photos || '{}');
+  const photoFor = (s: Show) => PHOTOS[s.kind || ''] || PHOTOS.default;
 
   function esc(s: string) {
     return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -37,15 +39,14 @@ const FIRST = 6;
   const longDate = (s: Show) => day(s).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 
   // ---- Flyer: one template, filled in from the calendar ----
-  let photo: Promise<HTMLImageElement> | null = null;
-  function loadPhoto() {
-    photo ??= new Promise((ok, fail) => {
+  const loaded: Record<string, Promise<HTMLImageElement>> = {};
+  function loadPhoto(name: string) {
+    return (loaded[name] ??= new Promise((ok, fail) => {
       const img = new Image();
       img.onload = () => ok(img);
       img.onerror = fail;
-      img.src = PHOTO;
-    });
-    return photo;
+      img.src = `/img/${name}-1600.webp`;
+    }));
   }
 
   async function drawFlyer(s: Show): Promise<Blob> {
@@ -59,14 +60,15 @@ const FIRST = 6;
       document.fonts.load('500 30px Jost'),
       document.fonts.load('600 26px Jost'),
     ]).catch(() => {});
-    const img = await loadPhoto();
+    const p = photoFor(s);
+    const img = await loadPhoto(p.img);
 
     g.fillStyle = '#f4ece1';
     g.fillRect(0, 0, W, H);
     // Photo, cropped to fill the top, keeping her face in frame.
     const scale = Math.max(W / img.width, PH / img.height);
     const sw = W / scale, sh = PH / scale;
-    g.drawImage(img, (img.width - sw) / 2, (img.height - sh) * 0.18, sw, sh, 0, 0, W, PH);
+    g.drawImage(img, (img.width - sw) / 2, (img.height - sh) * p.top, sw, sh, 0, 0, W, PH);
     // Soft fade into the linen panel.
     const fade = g.createLinearGradient(0, PH - 160, 0, PH);
     fade.addColorStop(0, 'rgba(244,236,225,0)');
@@ -156,7 +158,7 @@ const FIRST = 6;
           : d.toLocaleDateString('en-US', { weekday: 'long' }); // date tile already shows month + day
         const where = [s.city, s.time].filter(Boolean).map((x) => esc(x!)).join(' · ');
         const thumb = pub
-          ? `<button type="button" class="show-thumb show-photo" data-flyer="${i}" aria-label="Open flyer"><img src="/img/portrait-smile-800.webp" alt="" loading="lazy"></button>`
+          ? `<button type="button" class="show-thumb show-photo" data-flyer="${i}" aria-label="Open flyer"><img src="/img/${photoFor(s).img}-800.webp" style="object-position:${photoFor(s).pos}" alt="" loading="lazy"></button>`
           : `<span class="show-thumb show-date" aria-hidden="true"><small>${d.toLocaleDateString('en-US', { month: 'short' })}</small>${d.getDate()}</span>`;
         const map = s.map && /^https:\/\/www\.google\.com\/maps\//.test(s.map)
           ? `<a class="btn btn-ghost" href="${esc(s.map)}" target="_blank" rel="noopener">Map</a>` : '';

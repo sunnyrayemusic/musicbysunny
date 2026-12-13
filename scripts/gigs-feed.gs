@@ -60,6 +60,9 @@ function publicShow(ev) {
     show.title = venueOf(ev.title, ev.location);
     show.time = timeRange(ev.time, ev.end);
     show.address = addressOf(ev.location);
+    // A gig type word in the notes (e.g. "PUBLIC BREWERY") picks the flyer photo.
+    var kind = String(ev.notes || '').match(/\b(brewery|bar|restaurant|winery|cidery|cafe|hotel)\b/i);
+    if (kind) show.kind = kind[1].toLowerCase();
     var place = String(ev.location || '').replace(/\s*\n\s*/g, ', ').trim();
     if (place) show.map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place);
   }
