@@ -27,3 +27,15 @@
   from = "/contact"
   to = "/book"
   status = 301
+[[redirects]]
+  from = "/shows"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/song-list"
+  to = "/repertoire"
+  status = 301
+[[redirects]]
+  from = "/songs"
+  to = "/repertoire"
+  status = 301
