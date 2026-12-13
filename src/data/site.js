@@ -160,5 +160,5 @@ export const flyerPhotos = {
   brewery: { img: 'live-bar', pos: '68% 20%', top: 0.03 },
   bar: { img: 'live-bar', pos: '68% 20%', top: 0.03 },
   restaurant: { img: 'trail-guitar', pos: '42% 25%', top: 0.2 },
-  winery: { img: 'trail-guitar', pos: '42% 25%', top: 0.2 },
+  winery: { img: 'garden-performing', pos: '35% 22%', top: 0.24 },
 };
