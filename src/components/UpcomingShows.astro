@@ -25,7 +25,7 @@ const FIRST = 6;
   </dialog>
 </section>
 <script>
-  type Show = { date: string; city?: string; title: string; time?: string; address?: string; map?: string; kind?: string };
+  type Show = { date: string; city?: string; title: string; time?: string; address?: string; map?: string; kind?: string; tickets?: boolean; ticketUrl?: string };
   type Photo = { img: string; pos: string; top: number };
   const box = document.getElementById('shows') as HTMLElement | null;
   const PHOTOS: Record<string, Photo> = JSON.parse(box?.dataset.photos || '{}');
@@ -95,7 +95,7 @@ const FIRST = 6;
     if (s.time) {
       g.fillStyle = '#5a3f34';
       g.font = '400 40px Jost, sans-serif';
-      g.fillText(s.time, W / 2, (y += 64), W - 120);
+      g.fillText([s.time, s.tickets ? 'Tickets required' : ''].filter(Boolean).join(' · '), W / 2, (y += 64), W - 120);
     }
     g.fillStyle = '#2f1e17';
     g.font = '500 42px Jost, sans-serif';
@@ -156,13 +156,15 @@ const FIRST = 6;
         const label = pub
           ? d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
           : d.toLocaleDateString('en-US', { weekday: 'long' }); // date tile already shows month + day
-        const where = [s.city, s.time].filter(Boolean).map((x) => esc(x!)).join(' · ');
+        const where = [s.city, s.time, s.tickets ? 'Tickets required' : ''].filter(Boolean).map((x) => esc(x!)).join(' · ');
         const thumb = pub
           ? `<button type="button" class="show-thumb show-photo" data-flyer="${i}" aria-label="Open flyer"><img src="/img/${photoFor(s).img}-800.webp" style="object-position:${photoFor(s).pos}" alt="" loading="lazy"></button>`
           : `<span class="show-thumb show-date" aria-hidden="true"><small>${d.toLocaleDateString('en-US', { month: 'short' })}</small>${d.getDate()}</span>`;
         const map = s.map && /^https:\/\/www\.google\.com\/maps\//.test(s.map)
           ? `<a class="btn btn-ghost" href="${esc(s.map)}" target="_blank" rel="noopener">Map</a>` : '';
-        const actions = pub ? `<div class="show-actions">${map}<button type="button" class="btn btn-ghost" data-flyer="${i}">Flyer</button></div>` : '';
+        const tix = s.ticketUrl && /^https:\/\//.test(s.ticketUrl)
+          ? `<a class="btn btn-ghost" href="${esc(s.ticketUrl)}" target="_blank" rel="noopener">Tickets</a>` : '';
+        const actions = pub ? `<div class="show-actions">${tix}${map}<button type="button" class="btn btn-ghost" data-flyer="${i}">Flyer</button></div>` : '';
         return `<li${i >= first ? ' hidden' : ''}>${thumb}<div><time datetime="${esc(s.date)}">${label}</time>` +
           `<strong>${esc(s.title)}</strong>${where ? `<div class="where">${where}</div>` : ''}</div>${actions}</li>`;
       })

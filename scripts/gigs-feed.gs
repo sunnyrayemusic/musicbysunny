@@ -18,7 +18,7 @@ var GIGS_CALENDAR_ID =
   'd4ddec5468a21fd9ce4f1cee4acbc997c23ad9212d295e0001ca5268b8110e07@group.calendar.google.com';
 var TIME_ZONE = 'America/Los_Angeles';
 var MONTHS_AHEAD = 12;
-var MAX_SHOWS = 12;
+var MAX_SHOWS = 20;
 
 function doGet() {
   var cache = CacheService.getScriptCache();
@@ -63,6 +63,12 @@ function publicShow(ev) {
     // A gig type word in the notes (e.g. "PUBLIC BREWERY") picks the flyer photo.
     var kind = String(ev.notes || '').match(/\b(brewery|bar|restaurant|winery|cidery|market|festival|cafe|coffee|hotel)\b/i);
     if (kind) show.kind = kind[1].toLowerCase();
+    // "TICKETS" in the notes adds "Tickets required"; a link in the notes becomes the ticket link.
+    if (/\btickets?\b/i.test(ev.notes || '')) {
+      show.tickets = true;
+      var link = String(ev.notes).match(/https:\/\/[^\s"<>]+/);
+      if (link) show.ticketUrl = link[0];
+    }
     var place = String(ev.location || '').replace(/\s*\n\s*/g, ', ').trim();
     if (place) show.map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place);
   }
