@@ -162,8 +162,8 @@ export const flyerPhotos = {
   cidery: { img: 'live-bar', pos: '68% 20%', top: 0.03 },
   market: { img: 'market', pos: '36% 30%', top: 0.3 },
   festival: { img: 'market', pos: '36% 30%', top: 0.3 },
-  cafe: { img: 'cafe', pos: '50% 15%', top: 0 },
-  coffee: { img: 'cafe', pos: '50% 15%', top: 0 },
+  cafe: { img: 'cafe', pos: '55% 22%', top: 0 },
+  coffee: { img: 'cafe', pos: '55% 22%', top: 0 },
   restaurant: { img: 'trail-guitar', pos: '42% 25%', top: 0.2 },
   winery: { img: 'garden-performing', pos: '35% 22%', top: 0.24 },
 };
