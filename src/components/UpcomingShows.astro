@@ -2,6 +2,8 @@
 // Upcoming shows, read live from Sunny's GIGS calendar through the gig feed
 // (scripts/gigs-feed.gs). The feed only ever sends date, city and "Private event";
 // gigs marked PUBLIC in their notes also send venue, time and a Maps link.
+// Public gigs get a flyer drawn in the browser from one template, so new gigs
+// never need a new image or a site deploy.
 // The section stays hidden until the feed answers with at least one show.
 import { site } from '../data/site.js';
 const FIRST = 6;
@@ -13,15 +15,125 @@ const FIRST = 6;
     <ul class="shows" style="margin-top:1.5rem"></ul>
     <button type="button" class="btn btn-ghost shows-more" hidden>More dates</button>
   </div>
+  <dialog class="flyer-box" aria-label="Show flyer">
+    <img alt="" />
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary flyer-share">Share</button>
+      <a class="btn btn-ghost flyer-save" download="sunny-raye-show.png">Save image</a>
+      <button type="button" class="btn btn-ghost flyer-close">Close</button>
+    </div>
+  </dialog>
 </section>
 <script>
-  type Show = { date: string; city?: string; title: string; time?: string; map?: string; photo?: string };
+  type Show = { date: string; city?: string; title: string; time?: string; map?: string };
   const box = document.getElementById('shows') as HTMLElement | null;
+  const PHOTO = '/img/portrait-smile-1600.webp';
 
   function esc(s: string) {
     return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
   }
+  const day = (s: Show) => new Date(s.date + 'T12:00:00');
+  const isPublic = (s: Show) => s.title !== 'Private event';
+  const longDate = (s: Show) => day(s).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 
+  // ---- Flyer: one template, filled in from the calendar ----
+  let photo: Promise<HTMLImageElement> | null = null;
+  function loadPhoto() {
+    photo ??= new Promise((ok, fail) => {
+      const img = new Image();
+      img.onload = () => ok(img);
+      img.onerror = fail;
+      img.src = PHOTO;
+    });
+    return photo;
+  }
+
+  async function drawFlyer(s: Show): Promise<Blob> {
+    const W = 1080, H = 1350, PH = 820;
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const g = c.getContext('2d')!;
+    await Promise.all([
+      document.fonts.load('600 96px "Cormorant Garamond"'),
+      document.fonts.load('italic 500 96px "Cormorant Garamond"'),
+      document.fonts.load('500 30px Jost'),
+      document.fonts.load('600 26px Jost'),
+    ]).catch(() => {});
+    const img = await loadPhoto();
+
+    g.fillStyle = '#f4ece1';
+    g.fillRect(0, 0, W, H);
+    // Photo, cropped to fill the top, keeping her face in frame.
+    const scale = Math.max(W / img.width, PH / img.height);
+    const sw = W / scale, sh = PH / scale;
+    g.drawImage(img, (img.width - sw) / 2, (img.height - sh) * 0.18, sw, sh, 0, 0, W, PH);
+    // Soft fade into the linen panel.
+    const fade = g.createLinearGradient(0, PH - 160, 0, PH);
+    fade.addColorStop(0, 'rgba(244,236,225,0)');
+    fade.addColorStop(1, 'rgba(244,236,225,1)');
+    g.fillStyle = fade;
+    g.fillRect(0, PH - 160, W, 160);
+
+    g.textAlign = 'center';
+    g.fillStyle = '#2f1e17';
+    g.font = 'italic 500 104px "Cormorant Garamond", Georgia, serif';
+    g.fillText('Sunny Raye', W / 2, PH + 30);
+
+    g.fillStyle = '#8a6528';
+    g.font = '600 26px Jost, sans-serif';
+    if ('letterSpacing' in g) (g as any).letterSpacing = '6px';
+    g.fillText('LIVE ACOUSTIC MUSIC', W / 2, PH + 92);
+    if ('letterSpacing' in g) (g as any).letterSpacing = '0px';
+
+    g.fillStyle = '#5a3f34';
+    g.font = '600 76px "Cormorant Garamond", Georgia, serif';
+    g.fillText(longDate(s), W / 2, PH + 200);
+
+    g.fillStyle = '#2f1e17';
+    g.font = '500 40px Jost, sans-serif';
+    g.fillText([s.time, s.title].filter(Boolean).join(' · '), W / 2, PH + 278, W - 120);
+    if (s.city) {
+      g.fillStyle = '#6b574b';
+      g.font = '400 34px Jost, sans-serif';
+      g.fillText(s.city, W / 2, PH + 330);
+    }
+
+    g.strokeStyle = '#d1a65a';
+    g.lineWidth = 2;
+    g.beginPath(); g.moveTo(W / 2 - 60, H - 100); g.lineTo(W / 2 + 60, H - 100); g.stroke();
+    g.fillStyle = '#8a6528';
+    g.font = '500 28px Jost, sans-serif';
+    g.fillText('musicbysunny.com', W / 2, H - 52);
+
+    return new Promise((ok) => c.toBlob((b) => ok(b!), 'image/png'));
+  }
+
+  const dlg = box?.querySelector<HTMLDialogElement>('.flyer-box');
+  let current: { file: File; text: string } | null = null;
+  async function openFlyer(s: Show) {
+    if (!dlg) return;
+    const blob = await drawFlyer(s);
+    const name = `sunny-raye-${s.date}.png`;
+    const url = URL.createObjectURL(blob);
+    dlg.querySelector('img')!.src = url;
+    const save = dlg.querySelector<HTMLAnchorElement>('.flyer-save')!;
+    save.href = url;
+    save.download = name;
+    current = {
+      file: new File([blob], name, { type: 'image/png' }),
+      text: `Sunny Raye live · ${longDate(s)}${s.time ? ', ' + s.time : ''} · ${s.title}${s.city ? ', ' + s.city : ''}`,
+    };
+    const share = dlg.querySelector<HTMLButtonElement>('.flyer-share')!;
+    share.hidden = !(navigator.canShare && navigator.canShare({ files: [current.file] }));
+    dlg.showModal();
+  }
+  dlg?.querySelector('.flyer-share')?.addEventListener('click', () => {
+    if (current) navigator.share({ files: [current.file], text: current.text }).catch(() => {});
+  });
+  dlg?.querySelector('.flyer-close')?.addEventListener('click', () => dlg.close());
+  dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+  // ---- List ----
   function render(all: Show[]) {
     const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
     const list = all.filter((s) => s.date >= today);
@@ -30,21 +142,25 @@ const FIRST = 6;
     const ul = box.querySelector('ul')!;
     ul.innerHTML = list
       .map((s, i) => {
-        const d = new Date(s.date + 'T12:00:00');
-        // The date tile already shows month + day, so the text line then only needs the weekday.
-        const label = s.photo
+        const d = day(s);
+        const pub = isPublic(s);
+        const label = pub
           ? d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
-          : d.toLocaleDateString('en-US', { weekday: 'long' });
+          : d.toLocaleDateString('en-US', { weekday: 'long' }); // date tile already shows month + day
         const where = [s.city, s.time].filter(Boolean).map((x) => esc(x!)).join(' · ');
+        const thumb = pub
+          ? `<button type="button" class="show-thumb show-photo" data-flyer="${i}" aria-label="Open flyer"><img src="/img/portrait-smile-800.webp" alt="" loading="lazy"></button>`
+          : `<span class="show-thumb show-date" aria-hidden="true"><small>${d.toLocaleDateString('en-US', { month: 'short' })}</small>${d.getDate()}</span>`;
         const map = s.map && /^https:\/\/www\.google\.com\/maps\//.test(s.map)
           ? `<a class="btn btn-ghost" href="${esc(s.map)}" target="_blank" rel="noopener">Map</a>` : '';
-        const thumb = s.photo && /^https:\/\/drive\.google\.com\/thumbnail\?/.test(s.photo)
-          ? `<img class="show-thumb" src="${esc(s.photo)}" alt="" loading="lazy">`
-          : `<span class="show-thumb show-date" aria-hidden="true"><small>${d.toLocaleDateString('en-US', { month: 'short' })}</small>${d.getDate()}</span>`;
+        const actions = pub ? `<div class="show-actions">${map}<button type="button" class="btn btn-ghost" data-flyer="${i}">Flyer</button></div>` : '';
         return `<li${i >= first ? ' hidden' : ''}>${thumb}<div><time datetime="${esc(s.date)}">${label}</time>` +
-          `<strong>${esc(s.title)}</strong>${where ? `<div class="where">${where}</div>` : ''}</div>${map}</li>`;
+          `<strong>${esc(s.title)}</strong>${where ? `<div class="where">${where}</div>` : ''}</div>${actions}</li>`;
       })
       .join('');
+    ul.querySelectorAll<HTMLElement>('[data-flyer]').forEach((b) =>
+      b.addEventListener('click', () => openFlyer(list[Number(b.dataset.flyer)])),
+    );
     const more = box.querySelector<HTMLButtonElement>('.shows-more')!;
     if (list.length > first) {
       more.hidden = false;

@@ -3,8 +3,8 @@
  *
  * Reads Sunny's private GIGS calendar and publishes ONLY what the website may show:
  *   - every gig:  date + city + "Private event"
- *   - a gig whose notes contain the word PUBLIC: also the venue name, start time, a Google Maps link,
- *     and a photo if the notes hold a Google Drive photo link (the script makes that one photo viewable)
+ *   - a gig whose notes contain the word PUBLIC: also the venue name, start time and a Google Maps link
+ *     (the website turns those into a shareable flyer by itself)
  * Client names, addresses, notes and guests never leave this script.
  *
  * Setup (once, in the sunnyrayemusic Google account):
@@ -33,25 +33,13 @@ function doGet() {
   for (var i = 0; i < events.length && shows.length < MAX_SHOWS; i++) {
     var e = events[i];
     var start = e.getStartTime();
-    var show = publicShow({
+    shows.push(publicShow({
       title: e.getTitle(),
       location: e.getLocation(),
       notes: e.getDescription(),
       date: Utilities.formatDate(start, TIME_ZONE, 'yyyy-MM-dd'),
       time: e.isAllDayEvent() ? '' : Utilities.formatDate(start, TIME_ZONE, 'h:mm a'),
-    });
-    if (show.photo) {
-      try {
-        var file = DriveApp.getFileById(show.photo);
-        if (file.getSharingAccess() !== DriveApp.Access.ANYONE_WITH_LINK) {
-          file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-        }
-        show.photo = 'https://drive.google.com/thumbnail?id=' + show.photo + '&sz=w400';
-      } catch (err) {
-        delete show.photo; // not a file Sunny owns, or not found
-      }
-    }
-    shows.push(show);
+    }));
   }
   var body = JSON.stringify({ shows: shows });
   cache.put('shows', body, 600); // 10 minutes
@@ -70,8 +58,6 @@ function publicShow(ev) {
     show.title = venueOf(ev.title, ev.location);
     show.time = ev.time || '';
     var place = String(ev.location || '').replace(/\s*\n\s*/g, ', ').trim();
-    var photo = String(ev.notes || '').match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]{20,})/);
-    if (photo) show.photo = photo[1];
     if (place) show.map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place);
   }
   return show;
