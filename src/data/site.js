@@ -159,4 +159,6 @@ export const flyerPhotos = {
   default: { img: 'portrait-smile', pos: '50% 20%', top: 0.18 },
   brewery: { img: 'live-bar', pos: '68% 20%', top: 0.03 },
   bar: { img: 'live-bar', pos: '68% 20%', top: 0.03 },
+  restaurant: { img: 'trail-guitar', pos: '42% 25%', top: 0.2 },
+  winery: { img: 'trail-guitar', pos: '42% 25%', top: 0.2 },
 };
